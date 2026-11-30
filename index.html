@@ -63,7 +63,9 @@ a{color:var(--gold)}
 .tap{font-size:15px;letter-spacing:.04em;color:var(--soft);animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.45}}
 /* ---------- page ---------- */
-main{max-width:620px;margin:0 auto;padding:0 16px 40px}
+main{max-width:1320px;margin:0 auto;padding:0 16px 40px}
+.row{max-width:620px;margin:0 auto}
+.gut{display:none}
 .sheet{background:var(--paper);border:1px solid #efe8dc;border-radius:2px;padding:clamp(28px,6vw,48px) clamp(20px,5vw,44px);margin:20px 0;box-shadow:0 14px 34px rgba(90,75,50,.08);position:relative}
 .sheet:not(.hero)::before{content:"";position:absolute;left:50%;top:-11px;width:22px;height:22px;margin-left:-11px;border-radius:50%;z-index:2;background:radial-gradient(circle at 34% 28%,#fff 0,#f4efe7 25%,#ddd4c5 65%,#c2b7a4);box-shadow:0 2px 5px rgba(80,60,30,.25)}
 .sheet::after{content:"";position:absolute;inset:8px;border:1px solid var(--line);border-radius:2px;pointer-events:none;opacity:.7}
@@ -98,9 +100,57 @@ main{max-width:620px;margin:0 auto;padding:0 16px 40px}
 .prog li{display:grid;grid-template-columns:5.6em 1fr;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line)}
 .prog li:last-child{border:0}
 .prog time{font-weight:600;color:var(--gold);white-space:nowrap;text-align:right}
-.story{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:thin}
-.story figure{flex:0 0 min(78%,300px);margin:0;scroll-snap-align:center;background:var(--paper);padding:8px 8px 4px;border:1px solid var(--line);box-shadow:0 6px 16px rgba(60,40,10,.12)}
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;padding:8px 4px 4px}
+.story figure:nth-child(even){margin-top:22px}
 .story img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+/* polaroids */
+.pol{margin:0;background:#fff;padding:8px 8px 6px;box-shadow:0 10px 22px rgba(80,60,30,.16),0 1px 2px rgba(0,0,0,.08);transform:rotate(var(--r,0deg));transition:transform .35s ease,box-shadow .35s ease;cursor:zoom-in;position:relative}
+.pol:hover,.pol:focus-visible{transform:rotate(0deg) scale(1.04);z-index:5;box-shadow:0 16px 34px rgba(80,60,30,.24);outline:none}
+.pol img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
+.pol>figcaption{font-family:"Pinyon Script",cursive;color:var(--gold);font-size:20px;text-align:center;line-height:1.2;padding:6px 2px 0}
+.pol::before{content:"";position:absolute;left:50%;top:-9px;width:46px;height:18px;margin-left:-23px;background:rgba(232,221,200,.75);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.story .pol::before{display:none}
+.story .pol img{aspect-ratio:4/5}
+/* phones: photos tossed between cards */
+.strew{position:relative;margin:-6px 0 -2px}
+.strew-3{aspect-ratio:1/1.12}.strew-2{aspect-ratio:10/8}
+.strew .pol{position:absolute}
+.strew-3 .pol:nth-child(1){left:3%;top:6%;width:44%}
+.strew-3 .pol:nth-child(2){left:52%;top:2%;width:42%}
+.strew-3 .pol:nth-child(3){left:27%;top:47%;width:42%;z-index:2}
+.strew-2 .pol:nth-child(1){left:5%;top:7%;width:48%}
+.strew-2 .pol:nth-child(2){left:46%;top:22%;width:47%}
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:60;background:rgba(40,34,26,.86);display:grid;place-items:center;padding:20px}
+#lb figure{margin:0;background:#fff;padding:12px 12px 8px;max-width:min(92vw,900px);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#lb img{display:block;max-width:100%;max-height:78vh;margin:0 auto}
+#lb figcaption{font-family:"Pinyon Script",cursive;color:var(--gold);font-size:26px;text-align:center;padding-top:6px;min-height:8px}
+#lbClose{position:fixed;top:14px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:28px;cursor:pointer}
+/* desktop */
+@media (min-width:1000px){
+ body{font-size:19px}
+ .row{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 620px minmax(0,1fr);gap:clamp(24px,3vw,56px);align-items:center}
+ .row>section{grid-column:2}
+ .gut{display:flex;flex-direction:column;gap:34px;padding:30px 0}
+ .gl{grid-column:1;align-items:flex-end}.gr{grid-column:3;align-items:flex-start}
+ .gut .pol{width:min(250px,100%)}
+ .gut .pol:nth-child(2){margin-right:clamp(0px,4vw,70px)}
+ .gr .pol:nth-child(2){margin-right:0;margin-left:clamp(0px,4vw,70px)}
+ .strew{display:none}
+ .gut:empty{display:none}
+ .row-hero{grid-template-columns:minmax(0,1fr)}
+ .row-hero>section{grid-column:1;max-width:1080px;width:100%;margin:28px auto 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;align-items:center;padding:56px 64px}
+ .row-hero .gut{display:none}
+ .hero>*{grid-column:2}
+ .hero>.arch{grid-column:1;grid-row:1 / span 7;width:min(400px,100%);margin:0 auto}
+ .names{font-size:44px}
+ .row>.wide{grid-column:1 / -1;max-width:1080px;width:100%;margin-inline:auto}
+ #s-story{padding-inline:56px}
+ .story{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px}
+ .story figure{flex:0 0 calc(25% - 18px)}
+ .story figure:nth-child(even){margin-top:30px}
+ #gate .env{width:420px}
+}
 .story figcaption{font-size:16px;text-align:center;padding:6px 2px}
 .story figcaption b{display:block;font-family:"Pinyon Script",cursive;font-weight:400;font-size:24px;color:var(--gold);line-height:1.2}
 .nav{display:flex;justify-content:center;gap:10px;margin-top:6px}
@@ -161,7 +211,7 @@ footer .small{color:#fffaf0}
 </div>
 
 <main id="main" aria-hidden="true">
- <section class="sheet hero rise">
+ <section class="sheet hero rise" id="s-hero">
   <p class="pre" id="greet">Together with their children</p>
   <h1 class="script names"><span id="n1"></span><em>and</em><span id="n2"></span></h1>
   <div class="arch"><img src="photos/hero.jpg" alt="Edwin and Marissa on their wedding day, seated by the old wooden cart"></div>
@@ -171,13 +221,13 @@ footer .small{color:#fffaf0}
   <div class="years"><hr><span id="span"></span><hr></div>
  </section>
 
- <section class="sheet rise">
+ <section class="sheet rise" id="s-verse">
   <svg class="flower" viewBox="0 0 64 64" aria-hidden="true"><use href="#daff"/></svg>
   <p class="verse">“So they are no longer two but one. Therefore, what God has joined together, let man not separate.”<cite>Matthew 19:6</cite></p>
   <p class="small c" id="verseNote" style="margin:14px 0 0"></p>
  </section>
 
- <section class="sheet rise" aria-labelledby="cdh">
+ <section class="sheet rise" id="s-count" aria-labelledby="cdh">
   <h2 class="script" id="cdh">Counting down</h2>
   <div class="count" id="count">
    <div><b id="cD">0</b><small>days</small></div><div><b id="cH">0</b><small>hours</small></div>
@@ -185,31 +235,30 @@ footer .small{color:#fffaf0}
   </div>
  </section>
 
- <section class="sheet rise" aria-labelledby="wh">
+ <section class="sheet rise" id="s-when" aria-labelledby="wh">
   <h2 class="script" id="wh">When &amp; where</h2>
   <div class="events" id="events"></div>
   <p class="c" style="margin:14px 0 0"><a class="btn" id="map" target="_blank" rel="noopener">Open in Google Maps</a></p>
  </section>
 
- <section class="sheet rise" aria-labelledby="ph">
+ <section class="sheet rise" id="s-prog" aria-labelledby="ph">
   <h2 class="script" id="ph">The program</h2>
   <ol class="prog" id="prog"></ol>
  </section>
 
- <section class="sheet rise" aria-labelledby="sh">
+ <section class="sheet rise wide" id="s-story" aria-labelledby="sh">
   <h2 class="script" id="sh">How it began</h2>
   <p class="small c" style="margin:0 0 16px" id="storyNote"></p>
   <div class="story" id="story" tabindex="0" aria-label="Photos from the wedding day"></div>
-  <div class="nav"><button class="btn" id="prev" aria-label="Previous photo">‹ Prev</button><button class="btn" id="next" aria-label="Next photo">Next ›</button></div>
  </section>
 
- <section class="sheet rise orig" aria-labelledby="oh">
+ <section class="sheet rise orig" id="s-orig" aria-labelledby="oh">
   <h2 class="script" id="oh">The first invitation</h2>
   <img src="photos/card2001.jpg" alt="Their original wedding invitation: marbled paper, Matthew 19:6 in gold, a photo, and daffodils with 'Edwin and Marissa'">
   <p class="small c" style="margin:12px 0 0" id="origNote"></p>
  </section>
 
- <section class="sheet rise c" aria-labelledby="dh">
+ <section class="sheet rise c" id="s-attire" aria-labelledby="dh">
   <h2 class="script" id="dh">Attire</h2>
   <p style="margin:0;font-weight:600" id="dress"></p>
   <p class="small" style="margin:8px auto 0;max-width:34ch" id="dressM"></p>
@@ -245,6 +294,7 @@ footer .small{color:#fffaf0}
 
  <footer><p class="small" style="margin:0">With love,</p><p class="script" style="margin:0" id="sign"></p></footer>
 </main>
+<div id="lb" hidden role="dialog" aria-label="Photo"><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure><button id="lbClose" aria-label="Close photo">×</button></div>
 <button id="music" hidden aria-label="Play music">♪</button>
 
 <script>
@@ -284,6 +334,15 @@ const CONFIG = {
     "lola-lina": { name: "Lola Lina", seats: 1 },
     "tita-gina": { name: "Tita Gina", seats: 2 }
   },
+  // Photos scattered around each card: [file in photos/, short caption]
+  scatter: {
+    "s-verse":  [["15-robe","Getting ready"],["16-window","At the window"],["17-groom","The groom"]],
+    "s-count":  [["27-perfume","Last touches"],["18-train","That train"]],
+    "s-when":   [["28-altargroom","Waiting at the altar"],["19-kiss","Sealed"],["20-look","Over the shoulder"]],
+    "s-prog":   [["22-teacup","Gifts"],["21-feedher","His turn"]],
+    "s-orig":   [["24-garter","The garter toss"],["25-altar","Mr. & Mrs."]],
+    "s-attire": [["26-girls","Her bridesmaids"],["23-gifts","Opening gifts"]]
+  },
   story: [
     ["01-veil","Arriving","On her way to say yes"],
     ["02-gown","Getting ready","The gown, the shoes, the nerves"],
@@ -320,7 +379,7 @@ $("dMon").textContent = start.toLocaleDateString("en-PH",{month:"long",year:"num
 $("dTime").textContent = CONFIG.timeText + " · " + CONFIG.venue;
 $("span").textContent = thenYear + " — " + start.getFullYear();
 $("verseNote").textContent = "The same verse printed on their wedding invitation in " + thenYear + ".";
-$("storyNote").textContent = "Their wedding day, " + thenYear + ". Swipe through.";
+$("storyNote").textContent = "Their wedding day, " + thenYear + ". Tap any photo to see it up close.";
 $("origNote").textContent = "The card they sent out in " + thenYear + ". This invitation borrows its paper, its gold and its daffodils.";
 $("map").href = CONFIG.mapUrl;
 $("dress").textContent = CONFIG.dress; $("dressM").textContent = CONFIG.dressMen || ""; $("dressW").textContent = CONFIG.dressWomen || ""; $("gifts").textContent = CONFIG.gifts;
@@ -384,11 +443,33 @@ function tick(){
 }
 tick(); setInterval(tick, 1000);
 
-/* story nav */
-const story = $("story");
-const step = dir => { const f = story.querySelector("figure"); story.scrollBy({left: dir*(f.offsetWidth+14), behavior:"smooth"}); };
-$("prev").onclick = () => step(-1); $("next").onclick = () => step(1);
-story.addEventListener("keydown", e => { if (e.key==="ArrowRight") step(1); if (e.key==="ArrowLeft") step(-1); });
+/* scattered photos: margins on desktop, between cards on phones */
+const tilt = i => [-6,4,-2.5,7,-4,2,-7,5,-1.5,3.5][i % 10];
+const pol = (p, i, cls) => { const f = document.createElement("figure"); f.className = "pol " + (cls || "");
+  f.style.setProperty("--r", tilt(i) + "deg");
+  const img = document.createElement("img"); img.loading = "lazy"; img.src = "photos/" + p[0] + ".jpg"; img.alt = p[1] || "Wedding day photo";
+  f.appendChild(img); if (p[1]) { const c = document.createElement("figcaption"); c.textContent = p[1]; f.appendChild(c); }
+  f.tabIndex = 0; f.setAttribute("role","button"); return f; };
+let n = 0;
+document.querySelectorAll("#main > section").forEach(sec => {
+  const row = document.createElement("div"); row.className = "row" + (sec.id === "s-hero" ? " row-hero" : "");
+  sec.before(row);
+  const L = document.createElement("div"), Rt = document.createElement("div"); L.className = "gut gl"; Rt.className = "gut gr";
+  row.append(L, sec, Rt);
+  const ps = CONFIG.scatter[sec.id]; if (!ps) return;
+  ps.forEach((p, i) => (i % 2 ? Rt : L).appendChild(pol(p, n + i)));
+  const strew = document.createElement("div"); strew.className = "strew strew-" + Math.min(ps.length, 3);
+  ps.slice(0,3).forEach((p, i) => strew.appendChild(pol(p, n + i + 3)));
+  row.appendChild(strew); n += ps.length;
+});
+[...$("story").children].forEach((f, i) => { f.classList.add("pol"); f.style.setProperty("--r", tilt(i + 5) + "deg"); f.tabIndex = 0; f.setAttribute("role","button"); });
+
+/* lightbox */
+const lb = $("lb"), lbImg = $("lbImg"), lbCap = $("lbCap");
+const openLb = f => { const i = f.querySelector("img"); lbImg.src = i.src; lbImg.alt = i.alt; lbCap.textContent = f.querySelector("figcaption") ? f.querySelector("figcaption").textContent : ""; lb.hidden = false; $("lbClose").focus(); };
+document.addEventListener("click", e => { const f = e.target.closest(".pol"); if (f) openLb(f); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") lb.hidden = true; const f = e.target.closest && e.target.closest(".pol"); if (f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openLb(f); } });
+lb.addEventListener("click", e => { if (e.target === lb || e.target.id === "lbClose") lb.hidden = true; });
 
 /* music */
 let audio = null;
