@@ -161,6 +161,9 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 40px}
 .nav .btn{padding:0 16px}
 .orig img{width:100%;display:block;border-radius:3px;box-shadow:0 8px 20px rgba(60,40,10,.18)}
 .sw{display:flex;justify-content:center;gap:10px;margin:14px 0 4px}
+.attire-ref{max-width:420px;margin:14px auto 4px;--r:0deg}
+.attire-ref img{aspect-ratio:auto}
+.attire-ref::before{display:none}
 .sw i{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:block}
 form{display:grid;gap:12px}
 label{font-weight:600;font-size:17px}
@@ -173,6 +176,18 @@ textarea{min-height:96px;resize:vertical}
 .stepper{display:flex;align-items:center;gap:12px;margin-top:6px}
 .stepper button{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold);font-size:22px;cursor:pointer}
 .stepper output{font-size:26px;min-width:2ch;text-align:center;font-weight:600}
+.reserved{margin:0 0 4px;font-size:17px;color:var(--soft)}
+.person{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.person:last-child{border:0}
+.person .nm{font-size:20px;font-weight:600}
+.person .nm small{font-weight:400;color:var(--soft);font-size:14px;margin-left:6px}
+.pills{display:flex;gap:6px}
+.pill{position:relative;border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:40px;display:flex;align-items:center;font-size:15px;cursor:pointer;white-space:nowrap}
+.pill input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pill:has(input[value=Yes]:checked){background:#e3efdc;border-color:#9bbf8a;color:#2f5a1f;font-weight:600}
+.pill:has(input[value=No]:checked){background:#f6e0de;border-color:#d9a7a2;color:#8a2f25;font-weight:600}
+.pill:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-width:420px){.person{grid-template-columns:1fr}}
 .err{color:#b23b2a;font-size:15px;min-height:1em;margin:0}
 .thanks{text-align:center}
 .thanks .script{font-size:46px}
@@ -257,6 +272,7 @@ footer .small{color:#fffaf0}
   <p class="small" style="margin:8px auto 0;max-width:34ch" id="dressM"></p>
   <p class="small" style="margin:4px auto 0;max-width:34ch" id="dressW"></p>
   <div class="sw" id="sw"></div>
+  <figure class="pol attire-ref" tabindex="0" role="button"><img src="photos/attire.jpg" alt="Attire guide: formal casual outfits in brown, taupe, beige, cream and champagne for men and women" loading="lazy"><figcaption>Attire inspiration</figcaption></figure>
   <h2 class="script" style="margin-top:22px">Gifts</h2>
   <p style="margin:0" id="gifts"></p>
  </section>
@@ -265,12 +281,16 @@ footer .small{color:#fffaf0}
   <h2 class="script" id="rh">RSVP</h2>
   <p class="small c" style="margin:0 0 18px" id="rsvpBy"></p>
   <form id="form" novalidate>
-   <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
-   <div><label>Will you celebrate with us?</label>
-    <div class="choices">
-     <label class="choice"><input type="radio" name="attending" value="Yes">Joyfully accepts</label>
-     <label class="choice"><input type="radio" name="attending" value="No">Regretfully declines</label>
-    </div></div>
+   <p class="c reserved" id="reserved" hidden></p>
+   <div id="people" hidden><label>Who will celebrate with us?</label><div id="peopleList"></div></div>
+   <div id="openRsvp">
+    <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name"></div>
+    <div style="margin-top:12px"><label>Will you celebrate with us?</label>
+     <div class="choices">
+      <label class="choice"><input type="radio" name="attending" value="Yes">Joyfully accepts</label>
+      <label class="choice"><input type="radio" name="attending" value="No">Regretfully declines</label>
+     </div></div>
+   </div>
    <div><label for="phone">Mobile number <span class="small">(optional)</span></label><input id="phone" name="phone" inputmode="tel" autocomplete="tel"></div>
    <div><label for="msg">A message for Edwin &amp; Marissa <span class="small">(optional)</span></label><textarea id="msg" name="message"></textarea></div>
    <p class="err" id="err" role="alert"></p>
@@ -302,20 +322,19 @@ const CONFIG = {
   address: "Outlook Drive, Baguio City",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Amare+La+Cucina+Outlook+Drive+Baguio",
   dress: "Formal casual, in soft neutral tones",
-  dressMen: "Gentlemen: suits, blazers or polo/linen shirts with trousers in brown, taupe, beige, cream or white.",
+  dressMen: "Gentlemen: suits, blazers or polo/linen shirts with trousers in brown, taupe, beige or cream.",
   dressWomen: "Ladies: dresses, jumpsuits or pantsuits in beige, nude, champagne, cream or taupe.",
-  swatches: ["#5b4330","#9c8b78","#c2ae8f","#ddcdb3","#b08c6d","#f4f1ea"],
+  swatches: ["#5b4330","#9c8b78","#c2ae8f","#ddcdb3","#b08c6d"],
   gifts: "Your presence is the greatest gift. If you wish to give, a blessing in an envelope will be lovingly received.",
   rsvpBy: "March 31, 2027",
-  maxSeatsDefault: 1,
-  // Paste your Google Apps Script web app URL here (see SETUP.md). Empty = preview mode, replies are not saved.
+    // Paste your Google Apps Script web app URL here (see SETUP.md). Empty = preview mode, replies are not saved.
   scriptUrl: "https://script.google.com/macros/s/AKfycbxokotLWlqeHIZZ2Lh0C1wkpaiB8ICrRxJZS3USaVA2M-qvvoT5FZXw3m3E_jn1xbq8/exec",
   music: "",   // optional, e.g. "music/our-song.mp3"
   // Personal links: share yoursite.com/#tita-nena. Codes: lowercase letters, numbers, hyphens.
   // With scriptUrl set, guests are looked up in the "Guests" tab of your sheet instead.
   guests: {   // preview only; the live site reads the Guests tab
-    "lola-lina": { name: "Lola Lina", seats: 1 },
-    "tita-gina": { name: "Tita Gina", seats: 2 }
+    "marj": { members: [{ name: "Marjorie" }] },
+    "direk-family": { members: [{ name: "Direk" }, { name: "Kanny" }, { name: "Kurt", kid: true }] }
   },
   // Photos scattered around each card: [file in photos/, short caption]
   scatter: {
@@ -351,8 +370,7 @@ const eventYear = +PH({year:"numeric"});
 CONFIG.years = eventYear - thenYear;
 const code = (location.hash || "").slice(1).toLowerCase().replace(/[^a-z0-9-]/g, "");
 let guest = CONFIG.guests[code] || null;
-let maxSeats = guest ? guest.seats : CONFIG.maxSeatsDefault;
-let seats = maxSeats;
+const joinNames = a => a.length < 2 ? (a[0] || "") : a.slice(0,-1).join(", ") + " & " + a[a.length-1];
 
 /* fill text */
 $("n1").textContent = CONFIG.husband; $("n2").textContent = CONFIG.wife;
@@ -378,19 +396,35 @@ $("story").innerHTML = CONFIG.story.map(() => `<figure><img loading="lazy" alt="
 
 /* personalise */
 function applyGuest(){
-  if (!guest) return;
-  const to = $("to"); to.textContent = "Specially prepared for"; const b = document.createElement("b"); b.textContent = guest.name; to.appendChild(b);
-  $("greet").textContent = "Dear " + guest.name + ","; $("greet").hidden = false;
-  $("name").value = guest.name; maxSeats = guest.seats || 1;
-  updateSeats();
+  if (!guest || !guest.members || !guest.members.length) return;
+  const names = guest.members.map(m => m.name), label = joinNames(names), n = names.length;
+  const to = $("to"); to.textContent = "Specially prepared for"; const b = document.createElement("b"); b.textContent = label; to.appendChild(b);
+  $("greet").textContent = "Dear " + label + ","; $("greet").hidden = false;
+  $("reserved").textContent = "We have reserved " + (n === 1 ? "a seat" : n + " seats") + " in your honour."; $("reserved").hidden = false;
+  $("openRsvp").hidden = true; $("people").hidden = false;
+  const list = $("peopleList"); list.textContent = "";
+  guest.members.forEach((m, i) => {
+    const row = document.createElement("div"); row.className = "person";
+    const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = m.name;
+    if (m.kid) { const k = document.createElement("small"); k.textContent = "child"; nm.appendChild(k); }
+    const pills = document.createElement("div"); pills.className = "pills";
+    [["Yes","Attending"],["No","Can't make it"]].forEach(([v, t]) => {
+      const l = document.createElement("label"); l.className = "pill";
+      const r = document.createElement("input"); r.type = "radio"; r.name = "m" + i; r.value = v;
+      l.append(r, document.createTextNode(t)); pills.appendChild(l);
+    });
+    row.append(nm, pills); list.appendChild(row);
+  });
 }
 async function lookup(){
-  if (!code || !CONFIG.scriptUrl) return applyGuest();
-  try {
-    const r = await fetch(CONFIG.scriptUrl + "?code=" + encodeURIComponent(code));
-    const j = await r.json(); if (j && j.name) guest = { name: String(j.name), seats: Number(j.seats) || 1 };
-  } catch(e) {}
-  applyGuest();
+  if (code && CONFIG.scriptUrl) {
+    try {
+      const r = await fetch(CONFIG.scriptUrl + "?code=" + encodeURIComponent(code));
+      const j = await r.json();
+      if (j && j.members && j.members.length) guest = { members: j.members.map(m => ({ name: String(m.name), kid: !!m.kid })) };
+    } catch(e) {}
+  }
+  applyGuest(); restore();
 }
 
 /* envelope */
@@ -452,34 +486,44 @@ if (CONFIG.music) { audio = new Audio(CONFIG.music); audio.loop = true; const m 
   m.onclick = () => { if (audio.paused) { audio.play().catch(()=>{}); m.textContent = "❚❚"; } else { audio.pause(); m.textContent = "♪"; } }; }
 
 /* RSVP */
-function updateSeats(){ seats = maxSeats; }   // a yes reserves every seat on the guest's link (Seats column in the sheet)
 const form = $("form");
+form.addEventListener("change", () => { $("err").textContent = ""; });
 const KEY = "rsvp-" + (code || "open");
 function showThanks(d){
   form.hidden = true; $("thanks").hidden = false;
-  $("thanksMsg").textContent = d.attending === "Yes"
-    ? "We can't wait to celebrate with you, " + d.name + "!"
-    : "We'll miss you, " + d.name + ". Thank you for letting us know." + (d.preview ? "" : "");
+  const yes = d.yes || (d.attending === "Yes" ? [d.name] : []), no = d.no || (d.attending === "Yes" ? [] : [d.name]);
+  $("thanksMsg").textContent = !yes.length
+    ? "We'll miss you, " + joinNames(no) + ". Thank you for letting us know."
+    : "We can't wait to celebrate with you, " + joinNames(yes) + "!" + (no.length ? " We'll miss you, " + joinNames(no) + "." : "");
   if (d.preview) $("thanksMsg").textContent += " (Preview: this reply was not saved.)";
 }
 $("change").onclick = () => { form.hidden = false; $("thanks").hidden = true; };
 form.addEventListener("submit", async e => {
   e.preventDefault(); $("err").textContent = "";
-  const d = { code, name: form.name.value.trim(), attending: form.attending.value, seats: form.attending.value === "Yes" ? seats : 0,
-    phone: form.phone.value.trim(), message: form.message.value.trim() };
-  if (!d.name) { $("err").textContent = "Please enter your name."; form.name.focus(); return; }
-  if (!d.attending) { $("err").textContent = "Please let us know if you can come."; return; }
+  const d = { code, phone: form.phone.value.trim(), message: form.message.value.trim() };
+  if (guest && guest.members) {
+    const replies = guest.members.map((m, i) => { const c = form.querySelector('input[name="m' + i + '"]:checked'); return { name: m.name, going: c ? c.value === "Yes" : null }; });
+    if (replies.some(r => r.going === null)) { $("err").textContent = "Please choose Attending or Can't make it for everyone."; return; }
+    d.members = JSON.stringify(replies);
+    d.yes = replies.filter(r => r.going).map(r => r.name); d.no = replies.filter(r => !r.going).map(r => r.name);
+    d.name = joinNames(guest.members.map(m => m.name)); d.attending = d.yes.length ? "Yes" : "No"; d.seats = d.yes.length;
+  } else {
+    d.name = form.name.value.trim(); d.attending = form.attending.value; d.seats = d.attending === "Yes" ? 1 : 0;
+    if (!d.name) { $("err").textContent = "Please enter your name."; form.name.focus(); return; }
+    if (!d.attending) { $("err").textContent = "Please let us know if you can come."; return; }
+  }
   const btn = $("send"); btn.disabled = true; btn.textContent = "Sending…";
   try {
     if (CONFIG.scriptUrl) {
-      await fetch(CONFIG.scriptUrl, { method:"POST", mode:"no-cors", body: new URLSearchParams(d) });
+      const body = new URLSearchParams({ code: d.code, name: d.name, attending: d.attending, seats: d.seats, phone: d.phone, message: d.message, members: d.members || "" });
+      await fetch(CONFIG.scriptUrl, { method:"POST", mode:"no-cors", body });
     } else d.preview = true;
     try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(_) {}
     showThanks(d);
   } catch(err) { $("err").textContent = "We couldn't send your reply. Please check your connection and try again."; }
   btn.disabled = false; btn.textContent = "Send my reply";
 });
-try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) { form.name.value = saved.name; showThanks(saved); } } catch(_) {}
+function restore(){ try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) showThanks(saved); } catch(_) {} }
 
 lookup();
 }
