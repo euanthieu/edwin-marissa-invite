@@ -28,7 +28,7 @@ body.locked{overflow:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(photos/bg-card.jpg) 6% center/cover no-repeat;opacity:.09;filter:saturate(.55) sepia(.15)}
 @media (min-width:1000px){body::before{background-position:center;opacity:.08}}
 .script{font-family:"Pinyon Script",cursive;font-weight:400;color:var(--gold);line-height:1.1}
-h2.script{font-size:clamp(36px,8.5vw,46px);margin:0 0 4px;text-align:center}
+h2.script{font-size:clamp(34px,8vw,44px);line-height:1;margin:0 0 8px;text-align:center}
 .small{font-size:15px;color:var(--soft)}
 .c{text-align:center}
 a{color:var(--gold)}
@@ -70,7 +70,7 @@ a{color:var(--gold)}
 main{max-width:1320px;margin:0 auto;padding:0 16px 40px}
 .row{max-width:620px;margin:0 auto}
 .gut{display:none}
-.sheet{background:color-mix(in srgb,var(--paper) 94%,transparent);border:1px solid #efe8dc;border-radius:2px;padding:clamp(22px,5vw,36px) clamp(20px,5vw,40px);margin:12px 0;box-shadow:0 14px 34px rgba(90,75,50,.08);position:relative}
+.sheet{background:color-mix(in srgb,var(--paper) 94%,transparent);border:1px solid #efe8dc;border-radius:2px;padding:clamp(18px,4.5vw,32px) clamp(18px,5vw,40px);margin:10px 0;box-shadow:0 14px 34px rgba(90,75,50,.08);position:relative}
 .sheet:not(.hero)::before{content:"";position:absolute;left:50%;top:-11px;width:22px;height:22px;margin-left:-11px;border-radius:50%;z-index:2;background:radial-gradient(circle at 34% 28%,#fff 0,#f4efe7 25%,#ddd4c5 65%,#c2b7a4);box-shadow:0 2px 5px rgba(80,60,30,.25)}
 .sheet::after{content:"";position:absolute;inset:8px;border:1px solid var(--line);border-radius:2px;pointer-events:none;opacity:.7}
 .hero{text-align:center;padding-top:clamp(22px,5vw,36px)}
@@ -89,15 +89,16 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 40px}
 .verse cite{display:block;font-style:normal;margin-top:10px;font-family:"Pinyon Script",cursive;color:var(--gold);font-size:30px}
 .flower{display:block;margin:0 auto 10px;width:56px}
 .count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
-.count div{border:1px solid var(--line);border-radius:2px;padding:10px 0;background:#fbf9f5}
-.count b{display:block;font-size:clamp(28px,7vw,36px);font-weight:500;color:var(--gold);line-height:1.1;font-variant-numeric:tabular-nums}
+.count div{border:1px solid var(--line);border-radius:2px;padding:6px 0 4px;background:#fbf9f5}
+.count b{display:block;font-size:clamp(26px,6.5vw,34px);font-weight:500;color:var(--gold);line-height:1.1;font-variant-numeric:tabular-nums}
 .count small{font-size:14px;color:var(--soft)}
 .events{display:grid;gap:14px}
 .ev{text-align:center;padding:4px 8px 0}
 .ev:last-child{border:0}
-.ev h3{margin:0;font-family:"Pinyon Script",cursive;font-weight:400;font-size:34px;color:var(--gold)}
+.ev h3{margin:0 0 4px;font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(24px,6.4vw,30px);line-height:1.05;color:var(--gold)}
 .ev p{margin:2px 0}
-#evPlace{font-size:21px;margin-top:6px}
+#evPlace{font-size:21px;margin-top:4px;line-height:1.2}
+#evAddr{line-height:1.2}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);background:transparent;font:600 16px "Cormorant Garamond",serif;text-decoration:none;cursor:pointer}
 .btn.solid{background:var(--env);border-color:var(--env);color:#fff}
 .btn:focus-visible,input:focus-visible,textarea:focus-visible,.choice:focus-within{outline:2px solid var(--gold);outline-offset:2px}
@@ -263,16 +264,16 @@ footer .small{color:#fffaf0}
  <section class="sheet rise" id="s-when" aria-labelledby="wh">
   <h2 class="script" id="wh">When &amp; where</h2>
   <div class="ev"><h3 id="evTitle">Renewal of Vows &amp; Reception</h3><p><b id="evWhen"></b></p><p id="evPlace"></p><p class="small" id="evAddr"></p></div>
-  <p class="c" style="margin:14px 0 0"><a class="btn" id="map" target="_blank" rel="noopener">Open in Google Maps</a></p>
+  <p class="c" style="margin:10px 0 0"><a class="btn" id="map" target="_blank" rel="noopener">Open in Google Maps</a></p>
  </section>
 
  <section class="sheet rise wide" id="s-story" aria-labelledby="sh">
   <h2 class="script" id="sh">How it began</h2>
-  <p class="small c" style="margin:0 0 14px" id="storyNote"></p>
+  <p class="small c" style="margin:-4px 0 10px" id="storyNote"></p>
   <a class="teaser" href="gallery.html" aria-label="Open their wedding album">
    <img src="photos/06-aisle.jpg" alt="" loading="lazy"><img src="photos/07-kiss.jpg" alt="" loading="lazy"><img src="photos/11-carry.jpg" alt="" loading="lazy"><img src="photos/13-flowergirls.jpg" alt="" loading="lazy">
   </a>
-  <p class="c" style="margin:14px 0 0"><a class="btn" href="gallery.html">Open their wedding album ›</a></p>
+  <p class="c" style="margin:10px 0 0"><a class="btn" href="gallery.html">Open their wedding album ›</a></p>
  </section>
 
  <section class="sheet rise c" id="s-attire" aria-labelledby="dh">
