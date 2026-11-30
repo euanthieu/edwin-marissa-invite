@@ -12,7 +12,7 @@
  * and logs every reply in full on a new tab, "RSVP Responses".
  */
 
-const SITE_URL = 'https://YOUR-PROJECT.vercel.app/'; // <- your published invitation URL
+const SITE_URL = 'https://edwin-marissa-invite.vercel.app/'; // <- your published invitation URL
 const GUESTS = 'Guests';
 const RESPONSES = 'RSVP Responses';
 const COL = { name: 1, rsvp: 4, code: 5, link: 6, seats: 7, at: 8 };
