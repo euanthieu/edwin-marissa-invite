@@ -25,8 +25,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Cormorant Gar
  radial-gradient(90% 50% at 100% 40%,#fbfaf7 0,transparent 55%),
  linear-gradient(115deg,#efece6 0%,#f8f6f2 22%,#ebe7e0 38%,#faf8f5 55%,#eeebe5 72%,#f9f7f3 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .55 0 0 0 0 .48 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E")}
 body.locked{overflow:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(photos/bg-card.jpg) 6% center/cover no-repeat;opacity:.09;filter:saturate(.55) sepia(.15)}
+@media (min-width:1000px){body::before{background-position:center;opacity:.08}}
 .script{font-family:"Pinyon Script",cursive;font-weight:400;color:var(--gold);line-height:1.1}
-h2.script{font-size:clamp(38px,9vw,50px);margin:0 0 8px;text-align:center}
+h2.script{font-size:clamp(36px,8.5vw,46px);margin:0 0 4px;text-align:center}
 .small{font-size:15px;color:var(--soft)}
 .c{text-align:center}
 a{color:var(--gold)}
@@ -66,20 +68,20 @@ a{color:var(--gold)}
 main{max-width:1320px;margin:0 auto;padding:0 16px 40px}
 .row{max-width:620px;margin:0 auto}
 .gut{display:none}
-.sheet{background:var(--paper);border:1px solid #efe8dc;border-radius:2px;padding:clamp(28px,6vw,48px) clamp(20px,5vw,44px);margin:20px 0;box-shadow:0 14px 34px rgba(90,75,50,.08);position:relative}
+.sheet{background:color-mix(in srgb,var(--paper) 94%,transparent);border:1px solid #efe8dc;border-radius:2px;padding:clamp(22px,5vw,36px) clamp(20px,5vw,40px);margin:12px 0;box-shadow:0 14px 34px rgba(90,75,50,.08);position:relative}
 .sheet:not(.hero)::before{content:"";position:absolute;left:50%;top:-11px;width:22px;height:22px;margin-left:-11px;border-radius:50%;z-index:2;background:radial-gradient(circle at 34% 28%,#fff 0,#f4efe7 25%,#ddd4c5 65%,#c2b7a4);box-shadow:0 2px 5px rgba(80,60,30,.25)}
 .sheet::after{content:"";position:absolute;inset:8px;border:1px solid var(--line);border-radius:2px;pointer-events:none;opacity:.7}
-.hero{text-align:center;padding-top:clamp(28px,6vw,48px)}
-.arch{width:min(320px,78%);aspect-ratio:3/4;margin:6px auto 22px;border-radius:999px 999px 6px 6px;overflow:hidden;border:6px solid var(--paper);outline:1px solid var(--gold);box-shadow:0 12px 30px rgba(60,40,10,.2)}
+.hero{text-align:center;padding-top:clamp(22px,5vw,36px)}
+.arch{width:min(300px,74%);aspect-ratio:3/4;margin:4px auto 16px;border-radius:999px 999px 6px 6px;overflow:hidden;border:6px solid var(--paper);outline:1px solid var(--gold);box-shadow:0 12px 30px rgba(60,40,10,.2)}
 .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .pre{font-size:17px;color:var(--soft);margin:0}
 .names{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(28px,7.4vw,38px);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:6px 0 8px;line-height:1.25}
 .names em{font-family:"Pinyon Script",cursive;text-transform:none;letter-spacing:0;font-style:normal;display:block;font-size:.95em;margin:2px 0}
-.lede{font-size:clamp(19px,4.6vw,22px);margin:0 auto 18px;max-width:30ch;text-wrap:balance}
+.lede{font-size:clamp(19px,4.6vw,22px);margin:0 auto 12px;max-width:30ch;text-wrap:balance}
 .date{display:flex;align-items:center;justify-content:center;gap:14px;font-size:20px;font-weight:600}
 .date span{border-block:1px solid var(--gold);padding:4px 12px}
 .big{font-size:clamp(42px,11vw,56px);font-weight:500;line-height:1;color:var(--gold)}
-.years{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:20px;color:var(--soft);font-size:16px}
+.years{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:12px;color:var(--soft);font-size:16px}
 .years hr{width:40px;border:0;border-top:1px solid var(--gold);margin:0}
 .verse{text-align:center;font-style:italic;font-size:clamp(20px,5vw,23px);max-width:28ch;margin:0 auto;text-wrap:balance}
 .verse cite{display:block;font-style:normal;margin-top:10px;font-family:"Pinyon Script",cursive;color:var(--gold);font-size:30px}
@@ -89,10 +91,11 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 40px}
 .count b{display:block;font-size:clamp(28px,7vw,36px);font-weight:500;color:var(--gold);line-height:1.1;font-variant-numeric:tabular-nums}
 .count small{font-size:14px;color:var(--soft)}
 .events{display:grid;gap:14px}
-.ev{text-align:center;padding:16px 8px;border-bottom:1px solid var(--line)}
+.ev{text-align:center;padding:4px 8px 0}
 .ev:last-child{border:0}
 .ev h3{margin:0;font-family:"Pinyon Script",cursive;font-weight:400;font-size:34px;color:var(--gold)}
 .ev p{margin:2px 0}
+#evPlace{font-size:21px;margin-top:6px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);background:transparent;font:600 16px "Cormorant Garamond",serif;text-decoration:none;cursor:pointer}
 .btn.solid{background:var(--env);border-color:var(--env);color:#fff}
 .btn:focus-visible,input:focus-visible,textarea:focus-visible,.choice:focus-within{outline:2px solid var(--gold);outline-offset:2px}
@@ -107,19 +110,20 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 40px}
 .pol{margin:0;background:#fff;padding:8px 8px 6px;box-shadow:0 10px 22px rgba(80,60,30,.16),0 1px 2px rgba(0,0,0,.08);transform:rotate(var(--r,0deg));transition:transform .35s ease,box-shadow .35s ease;cursor:zoom-in;position:relative}
 .pol:hover,.pol:focus-visible{transform:rotate(0deg) scale(1.04);z-index:5;box-shadow:0 16px 34px rgba(80,60,30,.24);outline:none}
 .pol img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
-.pol>figcaption{font-family:"Pinyon Script",cursive;color:var(--gold);font-size:20px;text-align:center;line-height:1.2;padding:6px 2px 0}
+.gut .pol>figcaption,.strew .pol>figcaption{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pol>figcaption{font-family:"Pinyon Script",cursive;color:var(--gold);font-size:18px;text-align:center;line-height:1.2;padding:6px 2px 0}
 .pol::before{content:"";position:absolute;left:50%;top:-9px;width:46px;height:18px;margin-left:-23px;background:rgba(232,221,200,.75);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.06)}
 .story .pol::before{display:none}
 .story .pol img{aspect-ratio:4/5}
 /* phones: photos tossed between cards */
-.strew{position:relative;margin:-6px 0 -2px}
-.strew-3{aspect-ratio:1/1.12}.strew-2{aspect-ratio:10/8}
+.strew{position:relative;margin:2px 0}
+.strew-3{aspect-ratio:1/.86}.strew-2{aspect-ratio:10/6.6}
 .strew .pol{position:absolute}
-.strew-3 .pol:nth-child(1){left:3%;top:6%;width:44%}
-.strew-3 .pol:nth-child(2){left:52%;top:2%;width:42%}
-.strew-3 .pol:nth-child(3){left:27%;top:47%;width:42%;z-index:2}
-.strew-2 .pol:nth-child(1){left:5%;top:7%;width:48%}
-.strew-2 .pol:nth-child(2){left:46%;top:22%;width:47%}
+.strew-3 .pol:nth-child(1){left:4%;top:5%;width:38%}
+.strew-3 .pol:nth-child(2){left:57%;top:1%;width:37%}
+.strew-3 .pol:nth-child(3){left:31%;top:46%;width:37%;z-index:2}
+.strew-2 .pol:nth-child(1){left:7%;top:6%;width:42%}
+.strew-2 .pol:nth-child(2){left:51%;top:16%;width:41%}
 /* lightbox */
 #lb{position:fixed;inset:0;z-index:60;background:rgba(40,34,26,.86);display:grid;place-items:center;padding:20px}
 #lb figure{margin:0;background:#fff;padding:12px 12px 8px;max-width:min(92vw,900px);box-shadow:0 20px 60px rgba(0,0,0,.4)}
@@ -131,7 +135,7 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 40px}
  body{font-size:19px}
  .row{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 620px minmax(0,1fr);gap:clamp(24px,3vw,56px);align-items:center}
  .row>section{grid-column:2}
- .gut{display:flex;flex-direction:column;gap:34px;padding:30px 0}
+ .gut{display:flex;flex-direction:column;gap:22px;padding:10px 0}
  .gl{grid-column:1;align-items:flex-end}.gr{grid-column:3;align-items:flex-start}
  .gut .pol{width:min(250px,100%)}
  .gut .pol:nth-child(2){margin-right:clamp(0px,4vw,70px)}
@@ -158,7 +162,7 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 40px}
 .orig img{width:100%;display:block;border-radius:3px;box-shadow:0 8px 20px rgba(60,40,10,.18)}
 .sw{display:flex;justify-content:center;gap:10px;margin:14px 0 4px}
 .sw i{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:block}
-form{display:grid;gap:16px}
+form{display:grid;gap:12px}
 label{font-weight:600;font-size:17px}
 input,textarea{width:100%;font:16px "Cormorant Garamond",serif;font-size:18px;color:var(--ink);background:#faf8f4;border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin-top:4px}
 textarea{min-height:96px;resize:vertical}
@@ -173,7 +177,7 @@ textarea{min-height:96px;resize:vertical}
 .thanks{text-align:center}
 .thanks .script{font-size:46px}
 [hidden]{display:none!important}
-footer{text-align:center;padding:30px 16px 26px;background:var(--env);color:#fffaf0;margin:24px -16px -40px}
+footer{text-align:center;padding:22px 16px 20px;background:var(--env);color:#fffaf0;margin:24px -16px -40px}
 footer .script{font-size:40px;color:#fffaf0}
 footer .small{color:#fffaf0}
 #music{position:fixed;right:14px;bottom:14px;z-index:20;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--paper);color:var(--gold);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15)}
@@ -212,7 +216,7 @@ footer .small{color:#fffaf0}
 
 <main id="main" aria-hidden="true">
  <section class="sheet hero rise" id="s-hero">
-  <p class="pre" id="greet">Together with their children</p>
+  <p class="pre" id="greet" hidden></p>
   <h1 class="script names"><span id="n1"></span><em>and</em><span id="n2"></span></h1>
   <div class="arch"><img src="photos/hero.jpg" alt="Edwin and Marissa on their wedding day, seated by the old wooden cart"></div>
   <p class="lede">request the honour of your presence as they renew the vows they made <span id="yrsWord"></span> years ago</p>
@@ -237,25 +241,14 @@ footer .small{color:#fffaf0}
 
  <section class="sheet rise" id="s-when" aria-labelledby="wh">
   <h2 class="script" id="wh">When &amp; where</h2>
-  <div class="events" id="events"></div>
+  <div class="ev"><h3 id="evTitle">Renewal of Vows &amp; Reception</h3><p><b id="evWhen"></b></p><p id="evPlace"></p><p class="small" id="evAddr"></p></div>
   <p class="c" style="margin:14px 0 0"><a class="btn" id="map" target="_blank" rel="noopener">Open in Google Maps</a></p>
- </section>
-
- <section class="sheet rise" id="s-prog" aria-labelledby="ph">
-  <h2 class="script" id="ph">The program</h2>
-  <ol class="prog" id="prog"></ol>
  </section>
 
  <section class="sheet rise wide" id="s-story" aria-labelledby="sh">
   <h2 class="script" id="sh">How it began</h2>
   <p class="small c" style="margin:0 0 16px" id="storyNote"></p>
   <div class="story" id="story" tabindex="0" aria-label="Photos from the wedding day"></div>
- </section>
-
- <section class="sheet rise orig" id="s-orig" aria-labelledby="oh">
-  <h2 class="script" id="oh">The first invitation</h2>
-  <img src="photos/card2001.jpg" alt="Their original wedding invitation: marbled paper, Matthew 19:6 in gold, a photo, and daffodils with 'Edwin and Marissa'">
-  <p class="small c" style="margin:12px 0 0" id="origNote"></p>
  </section>
 
  <section class="sheet rise c" id="s-attire" aria-labelledby="dh">
@@ -278,8 +271,6 @@ footer .small{color:#fffaf0}
      <label class="choice"><input type="radio" name="attending" value="Yes">Joyfully accepts</label>
      <label class="choice"><input type="radio" name="attending" value="No">Regretfully declines</label>
     </div></div>
-   <div id="seatsWrap"><label>Number of guests, including you</label>
-    <div class="stepper"><button type="button" id="minus" aria-label="Fewer guests">−</button><output id="seats">1</output><button type="button" id="plus" aria-label="More guests">+</button><span class="small" id="seatMax"></span></div></div>
    <div><label for="phone">Mobile number <span class="small">(optional)</span></label><input id="phone" name="phone" inputmode="tel" autocomplete="tel"></div>
    <div><label for="msg">A message for Edwin &amp; Marissa <span class="small">(optional)</span></label><textarea id="msg" name="message"></textarea></div>
    <p class="err" id="err" role="alert"></p>
@@ -310,21 +301,13 @@ const CONFIG = {
   venue: "Amare La Cucina",
   address: "Outlook Drive, Baguio City",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Amare+La+Cucina+Outlook+Drive+Baguio",
-  events: [
-    { title: "Renewal of Vows", time: "3:00 PM", place: "Garden, Amare La Cucina" },
-    { title: "Dinner Reception", time: "5:00 PM", place: "Amare La Cucina" }
-  ],
-  program: [
-    ["2:30 PM","Guests arrive"],["3:00 PM","Renewal of vows"],["4:00 PM","Photos with family"],
-    ["5:00 PM","Dinner"],["6:00 PM","Then & now slideshow"],["7:00 PM","Toasts and first dance"]
-  ],
   dress: "Formal casual, in soft neutral tones",
   dressMen: "Gentlemen: suits, blazers or polo/linen shirts with trousers in brown, taupe, beige, cream or white.",
   dressWomen: "Ladies: dresses, jumpsuits or pantsuits in beige, nude, champagne, cream or taupe.",
   swatches: ["#5b4330","#9c8b78","#c2ae8f","#ddcdb3","#b08c6d","#f4f1ea"],
   gifts: "Your presence is the greatest gift. If you wish to give, a blessing in an envelope will be lovingly received.",
   rsvpBy: "March 31, 2027",
-  maxSeatsDefault: 2,
+  maxSeatsDefault: 1,
   // Paste your Google Apps Script web app URL here (see SETUP.md). Empty = preview mode, replies are not saved.
   scriptUrl: "",
   music: "",   // optional, e.g. "music/our-song.mp3"
@@ -338,10 +321,9 @@ const CONFIG = {
   scatter: {
     "s-verse":  [["15-robe","Getting ready"],["16-window","At the window"],["17-groom","The groom"]],
     "s-count":  [["27-perfume","Last touches"],["18-train","That train"]],
-    "s-when":   [["28-altargroom","Waiting at the altar"],["19-kiss","Sealed"],["20-look","Over the shoulder"]],
-    "s-prog":   [["22-teacup","Gifts"],["21-feedher","His turn"]],
-    "s-orig":   [["24-garter","The garter toss"],["25-altar","Mr. & Mrs."]],
-    "s-attire": [["26-girls","Her bridesmaids"],["23-gifts","Opening gifts"]]
+    "s-when":   [["28-altargroom","At the altar"],["19-kiss","Sealed"],["20-look","A look back"]],
+    "s-attire": [["26-girls","Her bridesmaids"],["24-garter","The garter toss"],["23-gifts","Opening gifts"]],
+    "rsvp":     [["22-teacup","Gifts"],["21-feedher","His turn"],["25-altar","Mr. & Mrs."]]
   },
   story: [
     ["01-veil","Arriving","On her way to say yes"],
@@ -364,38 +346,31 @@ const CONFIG = {
 const $ = id => document.getElementById(id);
 const start = new Date(CONFIG.start);
 const thenYear = CONFIG.weddingYear;
-CONFIG.years = start.getFullYear() - thenYear;
+const PH = o => start.toLocaleString("en-PH", Object.assign({timeZone:"Asia/Manila"}, o));   // always show Philippine date/time
+const eventYear = +PH({year:"numeric"});
+CONFIG.years = eventYear - thenYear;
 const code = (location.hash || "").slice(1).toLowerCase().replace(/[^a-z0-9-]/g, "");
 let guest = CONFIG.guests[code] || null;
 let maxSeats = guest ? guest.seats : CONFIG.maxSeatsDefault;
-let seats = 1;
+let seats = maxSeats;
 
 /* fill text */
 $("n1").textContent = CONFIG.husband; $("n2").textContent = CONFIG.wife;
 $("yrsWord").textContent = {20:"twenty",25:"twenty-five",26:"twenty-six",30:"thirty"}[CONFIG.years] || CONFIG.years;
-$("dDay").textContent = start.toLocaleDateString("en-PH",{weekday:"long"});
-$("dNum").textContent = start.getDate();
-$("dMon").textContent = start.toLocaleDateString("en-PH",{month:"long",year:"numeric"});
+$("dDay").textContent = PH({weekday:"long"});
+$("dNum").textContent = PH({day:"numeric"});
+$("dMon").textContent = PH({month:"long"}) + " " + eventYear;
 $("dTime").textContent = CONFIG.timeText + " · " + CONFIG.venue;
-$("span").textContent = thenYear + " — " + start.getFullYear();
+$("span").textContent = thenYear + " — " + eventYear;
 $("verseNote").textContent = "The same verse printed on their wedding invitation in " + thenYear + ".";
 $("storyNote").textContent = "Their wedding day, " + thenYear + ". Tap any photo to see it up close.";
-$("origNote").textContent = "The card they sent out in " + thenYear + ". This invitation borrows its paper, its gold and its daffodils.";
 $("map").href = CONFIG.mapUrl;
 $("dress").textContent = CONFIG.dress; $("dressM").textContent = CONFIG.dressMen || ""; $("dressW").textContent = CONFIG.dressWomen || ""; $("gifts").textContent = CONFIG.gifts;
 $("rsvpBy").textContent = "Kindly reply by " + CONFIG.rsvpBy;
 $("sign").textContent = CONFIG.husband + " & " + CONFIG.wife;
 $("sw").innerHTML = CONFIG.swatches.map(c => `<i style="background:${c}"></i>`).join("");
-const ev = $("events");
-CONFIG.events.forEach(e => {
-  const d = document.createElement("div"); d.className = "ev";
-  d.innerHTML = "<h3></h3><p><b></b></p><p class='small'></p>";
-  d.querySelector("h3").textContent = e.title; d.querySelector("b").textContent = e.time;
-  d.querySelector(".small").textContent = e.place + ", " + CONFIG.address;
-  ev.appendChild(d);
-});
-$("prog").innerHTML = CONFIG.program.map(() => "<li><time></time><span></span></li>").join("");
-[...$("prog").children].forEach((li,i) => { li.children[0].textContent = CONFIG.program[i][0]; li.children[1].textContent = CONFIG.program[i][1]; });
+$("evWhen").textContent = PH({weekday:"long",month:"long",day:"numeric"}) + ", " + eventYear + " · " + PH({hour:"numeric",minute:"2-digit"}).toUpperCase();
+$("evPlace").textContent = CONFIG.venue; $("evAddr").textContent = CONFIG.address;
 $("story").innerHTML = CONFIG.story.map(() => `<figure><img loading="lazy" alt=""><figcaption><b></b><span></span></figcaption></figure>`).join("");
 [...$("story").children].forEach((f,i) => { const s = CONFIG.story[i];
   f.querySelector("img").src = "photos/" + s[0] + ".jpg"; f.querySelector("img").alt = s[2];
@@ -405,7 +380,7 @@ $("story").innerHTML = CONFIG.story.map(() => `<figure><img loading="lazy" alt="
 function applyGuest(){
   if (!guest) return;
   const to = $("to"); to.textContent = "Specially prepared for"; const b = document.createElement("b"); b.textContent = guest.name; to.appendChild(b);
-  $("greet").textContent = "Dear " + guest.name + ", together with their children";
+  $("greet").textContent = "Dear " + guest.name + ","; $("greet").hidden = false;
   $("name").value = guest.name; maxSeats = guest.seats || 1;
   updateSeats();
 }
@@ -477,17 +452,13 @@ if (CONFIG.music) { audio = new Audio(CONFIG.music); audio.loop = true; const m 
   m.onclick = () => { if (audio.paused) { audio.play().catch(()=>{}); m.textContent = "❚❚"; } else { audio.pause(); m.textContent = "♪"; } }; }
 
 /* RSVP */
-function updateSeats(){ seats = Math.min(Math.max(1, seats), maxSeats); $("seats").textContent = seats; $("seatMax").textContent = "of " + maxSeats + " reserved";
-  $("seatsWrap").hidden = maxSeats < 2 || form.attending.value === "No"; }
+function updateSeats(){ seats = maxSeats; }   // a yes reserves every seat on the guest's link (Seats column in the sheet)
 const form = $("form");
-$("minus").onclick = () => { seats--; updateSeats(); }; $("plus").onclick = () => { seats++; updateSeats(); };
-updateSeats();
-form.addEventListener("change", updateSeats);
 const KEY = "rsvp-" + (code || "open");
 function showThanks(d){
   form.hidden = true; $("thanks").hidden = false;
   $("thanksMsg").textContent = d.attending === "Yes"
-    ? "We can't wait to celebrate with you, " + d.name + ". " + d.seats + (d.seats > 1 ? " seats are" : " seat is") + " saved for you."
+    ? "We can't wait to celebrate with you, " + d.name + "!"
     : "We'll miss you, " + d.name + ". Thank you for letting us know." + (d.preview ? "" : "");
   if (d.preview) $("thanksMsg").textContent += " (Preview: this reply was not saved.)";
 }
