@@ -118,7 +118,11 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 40px}
 .story .pol::before{display:none}
 .story .pol img{aspect-ratio:4/5}
 /* phones: photos tossed between cards */
-.strew{position:relative;margin:2px 0}
+.strew{display:none}
+.teaser{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-decoration:none}
+.teaser img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:3px;box-shadow:0 6px 14px rgba(80,60,30,.14);transition:transform .35s}
+.teaser img:nth-child(odd){transform:rotate(-2deg)}.teaser img:nth-child(even){transform:rotate(2deg) translateY(6px)}
+.teaser:hover img{transform:none}
 .strew-3{aspect-ratio:1/.86}.strew-2{aspect-ratio:10/6.6}
 .strew .pol{position:absolute}
 .strew-3 .pol:nth-child(1){left:4%;top:5%;width:38%}
@@ -150,7 +154,7 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 40px}
  .hero>*{grid-column:2}
  .hero>.arch{grid-column:1;grid-row:1 / span 7;width:min(400px,100%);margin:0 auto}
  .names{font-size:44px}
- .row>.wide{grid-column:1 / -1;max-width:1080px;width:100%;margin-inline:auto}
+ .row>.wide{grid-column:2}
  #s-story{padding-inline:56px}
  .story{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px}
  .story figure{flex:0 0 calc(25% - 18px)}
@@ -264,8 +268,11 @@ footer .small{color:#fffaf0}
 
  <section class="sheet rise wide" id="s-story" aria-labelledby="sh">
   <h2 class="script" id="sh">How it began</h2>
-  <p class="small c" style="margin:0 0 16px" id="storyNote"></p>
-  <div class="story" id="story" tabindex="0" aria-label="Photos from the wedding day"></div>
+  <p class="small c" style="margin:0 0 14px" id="storyNote"></p>
+  <a class="teaser" href="gallery.html" aria-label="Open their wedding album">
+   <img src="photos/06-aisle.jpg" alt="" loading="lazy"><img src="photos/07-kiss.jpg" alt="" loading="lazy"><img src="photos/11-carry.jpg" alt="" loading="lazy"><img src="photos/13-flowergirls.jpg" alt="" loading="lazy">
+  </a>
+  <p class="c" style="margin:14px 0 0"><a class="btn" href="gallery.html">Open their wedding album ›</a></p>
  </section>
 
  <section class="sheet rise c" id="s-attire" aria-labelledby="dh">
@@ -383,7 +390,7 @@ $("dMon").textContent = PH({month:"long"}) + " " + eventYear;
 $("dTime").textContent = CONFIG.timeText + " · " + CONFIG.venue;
 $("span").textContent = thenYear + " — " + eventYear;
 $("verseNote").textContent = "The same verse printed on their wedding invitation in " + thenYear + ".";
-$("storyNote").textContent = "Their wedding day, " + thenYear + ". Tap any photo to see it up close.";
+$("storyNote").textContent = "Their wedding day, " + thenYear + ".";
 $("map").href = CONFIG.mapUrl;
 $("dress").textContent = CONFIG.dress; $("dressM").textContent = CONFIG.dressMen || ""; $("dressW").textContent = CONFIG.dressWomen || ""; $("gifts").textContent = CONFIG.gifts;
 $("rsvpBy").textContent = "Kindly reply by " + CONFIG.rsvpBy;
@@ -391,8 +398,8 @@ $("sign").textContent = CONFIG.husband + " & " + CONFIG.wife;
 $("sw").innerHTML = CONFIG.swatches.map(c => `<i style="background:${c}"></i>`).join("");
 $("evWhen").textContent = PH({weekday:"long",month:"long",day:"numeric"}) + ", " + eventYear + " · " + PH({hour:"numeric",minute:"2-digit"}).toUpperCase();
 $("evPlace").textContent = CONFIG.venue; $("evAddr").textContent = CONFIG.address;
-$("story").innerHTML = CONFIG.story.map(() => `<figure><img loading="lazy" alt=""><figcaption><b></b><span></span></figcaption></figure>`).join("");
-[...$("story").children].forEach((f,i) => { const s = CONFIG.story[i];
+if ($("story")) $("story").innerHTML = CONFIG.story.map(() => `<figure><img loading="lazy" alt=""><figcaption><b></b><span></span></figcaption></figure>`).join("");
+[...($("story") ? $("story").children : [])].forEach((f,i) => { const s = CONFIG.story[i];
   f.querySelector("img").src = "photos/" + s[0] + ".jpg"; f.querySelector("img").alt = s[2];
   f.querySelector("b").textContent = s[1]; f.querySelector("span").textContent = s[2]; });
 
@@ -473,7 +480,7 @@ document.querySelectorAll("#main > section").forEach(sec => {
   ps.slice(0,3).forEach((p, i) => strew.appendChild(pol(p, n + i + 3)));
   row.appendChild(strew); n += ps.length;
 });
-[...$("story").children].forEach((f, i) => { f.classList.add("pol"); f.style.setProperty("--r", tilt(i + 5) + "deg"); f.tabIndex = 0; f.setAttribute("role","button"); });
+[...($("story") ? $("story").children : [])].forEach((f, i) => { f.classList.add("pol"); f.style.setProperty("--r", tilt(i + 5) + "deg"); f.tabIndex = 0; f.setAttribute("role","button"); });
 
 /* lightbox */
 const lb = $("lb"), lbImg = $("lbImg"), lbCap = $("lbCap");

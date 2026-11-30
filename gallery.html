@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edwin & Marissa · Wedding Album</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, like turning the pages of their album. IDEA: the 2002 wedding album laid out as one wall of prints.
+   PICTURE: the photos themselves, uncropped, in masonry columns. COLOUR/TYPE: same white, champagne and gold as the invitation.
+   LAYOUT: short header, then the wall; full-screen viewer to swipe through. */
+:root,:root[data-theme]{color-scheme:light;--bg:#f4f2ee;--paper:#fffefb;--ink:#4a4134;--soft:#8a7f6e;--gold:#a88e64;--line:#e6dccb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(photos/bg-card.jpg) 6% center/cover no-repeat;opacity:.07;filter:saturate(.55)}
+header{text-align:center;padding:22px 16px 14px;position:relative}
+.back{position:absolute;left:12px;top:14px;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font:600 15px "Cormorant Garamond",serif;background:var(--paper)}
+h1{font-family:"Pinyon Script",cursive;font-weight:400;color:var(--gold);font-size:clamp(40px,10vw,58px);line-height:1.1;margin:44px 0 0}
+.sub{margin:0;color:var(--soft);font-size:16px}
+.wall{columns:2;column-gap:6px;padding:6px;max-width:1400px;margin:0 auto}
+.wall button{display:block;width:100%;margin:0 0 6px;padding:0;border:0;background:#e9e4da;cursor:zoom-in;break-inside:avoid;border-radius:3px;overflow:hidden}
+.wall img{display:block;width:100%;height:auto;transition:transform .5s ease}
+.wall button:hover img{transform:scale(1.03)}
+.wall button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (min-width:700px){.wall{columns:3;column-gap:10px;padding:10px}.wall button{margin-bottom:10px}h1{margin-top:8px}}
+@media (min-width:1100px){.wall{columns:4}}
+footer{text-align:center;padding:18px 16px 30px}
+footer a{color:var(--gold);font-weight:600}
+/* viewer */
+#v{position:fixed;inset:0;z-index:10;background:rgba(28,24,18,.96);display:flex;flex-direction:column}
+#v[hidden]{display:none}
+#track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#track::-webkit-scrollbar{display:none}
+#track figure{flex:0 0 100%;margin:0;scroll-snap-align:center;display:grid;place-items:center;padding:56px 10px 60px}
+#track img{max-width:100%;max-height:100%;object-fit:contain;display:block;border-radius:2px}
+.vbar{position:absolute;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;pointer-events:none}
+.vbar.top{top:0}.vbar.bot{bottom:0}
+.vbar button{pointer-events:auto;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;cursor:pointer}
+.vbar button:focus-visible{outline:2px solid #fff}
+#count{color:#e8dfcf;font-size:16px;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+ <a class="back" id="back" href="./">‹ Invitation</a>
+ <h1>Edwin &amp; Marissa</h1>
+ <p class="sub">Their wedding day, 2002</p>
+</header>
+<main class="wall" id="wall"></main>
+<footer><a href="./" id="back2">Back to the invitation</a></footer>
+
+<div id="v" hidden role="dialog" aria-label="Photo viewer">
+ <div id="track"></div>
+ <div class="vbar top"><span id="count"></span><button id="close" aria-label="Close">×</button></div>
+ <div class="vbar bot"><button id="prev" aria-label="Previous photo">‹</button><button id="next" aria-label="Next photo">›</button></div>
+</div>
+
+<script>
+{
+const PHOTOS = [["01-veil", 1200, 858], ["15-robe", 1000, 711], ["27-perfume", 1000, 705], ["02-gown", 1200, 845], ["16-window", 1000, 693], ["05-mother", 843, 1200], ["04-bridesmaids", 1200, 853], ["26-girls", 1000, 727], ["03-groom", 1200, 762], ["17-groom", 772, 1000], ["28-altargroom", 1000, 640], ["13-flowergirls", 903, 1200], ["06-aisle", 882, 1200], ["19-kiss", 1000, 704], ["envelope", 1200, 858], ["hero", 888, 1200], ["07-kiss", 1200, 772], ["08-doves", 921, 1200], ["18-train", 1000, 636], ["12-train", 1200, 858], ["20-look", 748, 1000], ["14-parents", 886, 1200], ["25-altar", 717, 1000], ["09-cake", 1200, 840], ["10-feed", 1200, 757], ["21-feedher", 1000, 690], ["11-carry", 877, 1200], ["22-teacup", 1000, 750], ["23-gifts", 1000, 750], ["24-garter", 750, 1000]];
+const $ = id => document.getElementById(id);
+const wall = $("wall"), track = $("track"), v = $("v");
+PHOTOS.forEach(([f, w, h], i) => {
+  const b = document.createElement("button"); b.setAttribute("aria-label", "Open photo " + (i + 1));
+  const img = document.createElement("img"); img.src = "photos/" + f + ".jpg"; img.width = w; img.height = h; img.loading = i < 6 ? "eager" : "lazy"; img.alt = "Wedding photo " + (i + 1);
+  b.appendChild(img); b.onclick = () => open(i); wall.appendChild(b);
+  const fig = document.createElement("figure"); const big = document.createElement("img"); big.loading = "lazy"; big.src = img.src; big.alt = img.alt; fig.appendChild(big); track.appendChild(fig);
+});
+let cur = 0;
+const show = () => { $("count").textContent = (cur + 1) + " / " + PHOTOS.length; };
+function open(i){ v.hidden = false; document.body.style.overflow = "hidden"; cur = i; track.scrollTo({ left: i * track.clientWidth, behavior: "instant" }); show(); $("close").focus(); }
+function close(){ v.hidden = true; document.body.style.overflow = ""; wall.children[cur] && wall.children[cur].focus(); }
+const go = d => { cur = Math.max(0, Math.min(PHOTOS.length - 1, cur + d)); track.scrollTo({ left: cur * track.clientWidth, behavior: "smooth" }); show(); };
+track.addEventListener("scroll", () => { const i = Math.round(track.scrollLeft / track.clientWidth); if (i !== cur) { cur = i; show(); } }, { passive: true });
+$("close").onclick = close; $("prev").onclick = () => go(-1); $("next").onclick = () => go(1);
+document.addEventListener("keydown", e => { if (v.hidden) return; if (e.key === "Escape") close(); if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
+// go back to the same invite (keeps the guest's personal link) when they came from it
+const fromInvite = document.referrer && new URL(document.referrer).origin === location.origin;
+[$("back"), $("back2")].forEach(a => a.addEventListener("click", e => { if (fromInvite && history.length > 1) { e.preventDefault(); history.back(); } }));
+}
+</script>
+</body>
+</html>
