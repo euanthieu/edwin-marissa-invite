@@ -35,10 +35,12 @@ a{color:var(--gold)}
 /* ---------- envelope ---------- */
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:inherit;background-color:var(--bg);transition:opacity .9s ease,visibility .9s}
 #gate.gone{opacity:0;visibility:hidden}
-.gate-in{display:grid;justify-items:center;gap:18px;width:min(420px,100%)}
-.to{font-size:17px;color:var(--soft);text-align:center;min-height:2.6em}
+.gate-in{display:grid;justify-items:center;gap:14px;width:min(420px,100%)}
+.to{font-size:17px;color:var(--soft);text-align:center;margin:0;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .45s}
+.gate-in.opening .to{transform:translateY(calc(-1 * min(150px,38vw)))}
+.tap{margin:0}.gate-in.opening .tap{opacity:0;transition:opacity .3s}
 .to b{display:block;font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(30px,8vw,40px);color:var(--gold)}
-.env{position:relative;filter:drop-shadow(0 22px 28px rgba(90,70,40,.22))!important;margin-top:clamp(70px,22vw,110px);width:min(360px,88vw);aspect-ratio:3/2;perspective:1400px;cursor:pointer;border:0;padding:0;background:none;filter:drop-shadow(0 18px 24px rgba(60,40,10,.25))}
+.env{position:relative;filter:drop-shadow(0 22px 28px rgba(90,70,40,.22))!important;width:min(360px,88vw);aspect-ratio:3/2;perspective:1400px;cursor:pointer;border:0;padding:0;background:none;filter:drop-shadow(0 18px 24px rgba(60,40,10,.25))}
 .env:focus-visible{outline:2px solid var(--gold);outline-offset:8px;border-radius:6px}
 .env .back{position:absolute;inset:0;background:var(--env2);border-radius:6px}
 .env .letter{position:absolute;left:6%;right:6%;top:8%;height:86%;background:var(--paper);border-radius:4px;padding:6px;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .55s;z-index:2}
@@ -223,7 +225,7 @@ footer .small{color:#fffaf0}
    <span class="letter"><img src="photos/envelope.jpg" alt=""><p>Edwin &amp; Marissa</p></span>
    <span class="front"><i></i><i></i><i></i></span>
    <span class="flap"></span>
-   <span class="mono">E&amp;M</span><span class="open-label">OPEN THE INVITATION</span><span class="seal"><span>E&amp;M</span><svg viewBox="0 0 64 64"><use href="#daff"/></svg></span>
+   <span class="mono">E&amp;M</span><span class="open-label">OPEN THE INVITATION</span><span class="seal"></span>
   </button>
   <p class="tap" id="tap">Tap the envelope</p>
  </div>
@@ -431,7 +433,7 @@ async function lookup(){
 const gate = $("gate"), env = $("env");
 function openEnv(){
   if (env.classList.contains("open")) return;
-  env.classList.add("open"); $("tap").textContent = "";
+  env.classList.add("open"); env.parentNode.classList.add("opening");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   setTimeout(() => { gate.classList.add("gone"); document.body.classList.remove("locked"); $("main").removeAttribute("aria-hidden"); window.scrollTo(0,0); revealAll(); }, reduce ? 50 : 1900);
   if (CONFIG.music) { try { audio.play(); $("music").textContent = "❚❚"; } catch(e){} }
