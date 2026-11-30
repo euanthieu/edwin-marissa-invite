@@ -25,7 +25,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Cormorant Gar
  radial-gradient(90% 50% at 100% 40%,#fbfaf7 0,transparent 55%),
  linear-gradient(115deg,#efece6 0%,#f8f6f2 22%,#ebe7e0 38%,#faf8f5 55%,#eeebe5 72%,#f9f7f3 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .55 0 0 0 0 .48 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E")}
 body.locked{overflow:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(photos/bg-card.jpg) 6% center/cover no-repeat;opacity:.09;filter:saturate(.55) sepia(.15)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(photos/bg-card.jpg?v=4) 6% center/cover no-repeat;opacity:.09;filter:saturate(.55) sepia(.15)}
 @media (min-width:1000px){body::before{background-position:center;opacity:.08}}
 .script{font-family:"Pinyon Script",cursive;font-weight:400;color:var(--gold);line-height:1.1}
 h2.script{font-size:clamp(34px,8vw,44px);line-height:1;margin:0 0 8px;text-align:center}
@@ -77,6 +77,14 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 40px}
 .arch{width:min(300px,74%);aspect-ratio:3/4;margin:4px auto 16px;border-radius:999px 999px 6px 6px;overflow:hidden;border:6px solid var(--paper);outline:1px solid var(--gold);box-shadow:0 12px 30px rgba(60,40,10,.2)}
 .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .pre{font-size:17px;color:var(--soft);margin:0}
+.inv{margin:0;font-size:18px;color:var(--soft)}
+.ann{margin:0;display:flex;flex-direction:column;align-items:center;line-height:1}
+.n25{font-family:"Cormorant Garamond",serif;font-weight:500;color:var(--gold);font-size:clamp(92px,26vw,132px);line-height:.9;letter-spacing:-.02em}
+.n25 sup{font-size:.32em;vertical-align:top;position:relative;top:.35em;margin-left:2px;letter-spacing:0}
+.annlbl{font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);margin-top:6px}
+.of{margin:8px 0 0;font-family:"Pinyon Script",cursive;color:var(--gold);font-size:26px;line-height:1}
+.hero-rsvp{margin:14px 0 0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.hero-rsvp .btn{min-width:160px;letter-spacing:.12em}
 .names{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(28px,7.4vw,38px);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:6px 0 8px;line-height:1.25}
 .names em{font-family:"Pinyon Script",cursive;text-transform:none;letter-spacing:0;font-style:normal;display:block;font-size:.95em;margin:2px 0}
 .lede{font-size:clamp(19px,4.6vw,22px);margin:0 auto 12px;max-width:30ch;text-wrap:balance}
@@ -112,7 +120,8 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 40px}
 /* polaroids */
 .pol{margin:0;background:#fff;padding:8px 8px 6px;box-shadow:0 10px 22px rgba(80,60,30,.16),0 1px 2px rgba(0,0,0,.08);transform:rotate(var(--r,0deg));transition:transform .35s ease,box-shadow .35s ease;cursor:zoom-in;position:relative}
 .pol:hover,.pol:focus-visible{transform:rotate(0deg) scale(1.04);z-index:5;box-shadow:0 16px 34px rgba(80,60,30,.24);outline:none}
-.pol img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
+.pol img{width:100%;height:auto;display:block}
+.gut .pol,.strew .pol{padding-bottom:20px}
 .gut .pol>figcaption,.strew .pol>figcaption{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pol>figcaption{font-family:"Pinyon Script",cursive;color:var(--gold);font-size:18px;text-align:center;line-height:1.2;padding:6px 2px 0}
 .pol::before{content:"";position:absolute;left:50%;top:-9px;width:46px;height:18px;margin-left:-23px;background:rgba(232,221,200,.75);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.06)}
@@ -121,7 +130,7 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 40px}
 /* phones: photos tossed between cards */
 .strew{display:none}
 .teaser{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-decoration:none}
-.teaser img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:3px;box-shadow:0 6px 14px rgba(80,60,30,.14);transition:transform .35s}
+.teaser img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 15%;display:block;border-radius:3px;box-shadow:0 6px 14px rgba(80,60,30,.14);transition:transform .35s}
 .teaser img:nth-child(odd){transform:rotate(-2deg)}.teaser img:nth-child(even){transform:rotate(2deg) translateY(6px)}
 .teaser:hover img{transform:none}
 .strew-3{aspect-ratio:1/.86}.strew-2{aspect-ratio:10/6.6}
@@ -133,7 +142,7 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 40px}
 .strew-2 .pol:nth-child(2){left:51%;top:16%;width:41%}
 /* lightbox */
 #lb{position:fixed;inset:0;z-index:60;background:rgba(40,34,26,.86);display:grid;place-items:center;padding:20px}
-#lb figure{margin:0;background:#fff;padding:12px 12px 8px;max-width:min(92vw,900px);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#lb figure{margin:0;background:#fff;padding:10px;max-width:min(92vw,900px);box-shadow:0 20px 60px rgba(0,0,0,.4)}
 #lb img{display:block;max-width:100%;max-height:78vh;margin:0 auto}
 #lb figcaption{font-family:"Pinyon Script",cursive;color:var(--gold);font-size:26px;text-align:center;padding-top:6px;min-height:8px}
 #lbClose{position:fixed;top:14px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:28px;cursor:pointer}
@@ -153,7 +162,7 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 40px}
  .row-hero>section{grid-column:1;max-width:1080px;width:100%;margin:28px auto 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;align-items:center;padding:56px 64px}
  .row-hero .gut{display:none}
  .hero>*{grid-column:2}
- .hero>.arch{grid-column:1;grid-row:1 / span 7;width:min(400px,100%);margin:0 auto}
+ .hero>.arch{grid-column:1;grid-row:1 / span 12;width:min(400px,100%);margin:0 auto}
  .names{font-size:44px}
  .row>.wide{grid-column:2}
  #s-story{padding-inline:56px}
@@ -227,7 +236,7 @@ footer .small{color:#fffaf0}
   <p class="to" id="to">You are warmly invited</p>
   <button class="env" id="env" aria-label="Open the invitation">
    <span class="back"></span>
-   <span class="letter"><img src="photos/envelope.jpg" alt=""><p>Edwin &amp; Marissa</p></span>
+   <span class="letter"><img src="photos/envelope.jpg?v=4" alt=""><p>Edwin &amp; Marissa</p></span>
    <span class="front"><i></i><i></i><i></i></span>
    <span class="flap"></span>
    <span class="mono">E&amp;M</span><span class="open-label">OPEN THE INVITATION</span><span class="seal"></span>
@@ -239,12 +248,16 @@ footer .small{color:#fffaf0}
 <main id="main" aria-hidden="true">
  <section class="sheet hero rise" id="s-hero">
   <p class="pre" id="greet" hidden></p>
+  <p class="pre inv">You're invited to the</p>
+  <p class="ann"><span class="n25">25<sup>th</sup></span><span class="annlbl">Wedding Anniversary</span></p>
+  <p class="of">of</p>
   <h1 class="script names"><span id="n1"></span><em>and</em><span id="n2"></span></h1>
-  <div class="arch"><img src="photos/hero.jpg" alt="Edwin and Marissa on their wedding day, seated by the old wooden cart"></div>
-  <p class="lede">request the honour of your presence as they renew the vows they made <span id="yrsWord"></span> years ago</p>
+  <div class="arch"><img src="photos/hero.jpg?v=4" alt="Edwin and Marissa on their wedding day, seated by the old wooden cart"></div>
+  <p class="lede">Join us as they renew the vows they made <span id="yrsWord"></span> years ago</p>
   <div class="date"><span id="dDay"></span><b class="big" id="dNum"></b><span id="dMon"></span></div>
   <p class="small c" id="dTime" style="margin:10px 0 0"></p>
   <div class="years"><hr><span id="span"></span><hr></div>
+  <p class="hero-rsvp"><a class="btn solid" href="#rsvp">RSVP</a><span class="small" id="rsvpBy2"></span></p>
  </section>
 
  <section class="sheet rise" id="s-verse">
@@ -271,7 +284,7 @@ footer .small{color:#fffaf0}
   <h2 class="script" id="sh">How it began</h2>
   <p class="small c" style="margin:-4px 0 10px" id="storyNote"></p>
   <a class="teaser" href="gallery.html" aria-label="Open their wedding album">
-   <img src="photos/06-aisle.jpg" alt="" loading="lazy"><img src="photos/07-kiss.jpg" alt="" loading="lazy"><img src="photos/11-carry.jpg" alt="" loading="lazy"><img src="photos/13-flowergirls.jpg" alt="" loading="lazy">
+   <img src="photos/06-aisle.jpg?v=4" alt="" loading="lazy"><img src="photos/07-kiss.jpg?v=4" alt="" loading="lazy"><img src="photos/11-carry.jpg?v=4" alt="" loading="lazy"><img src="photos/13-flowergirls.jpg?v=4" alt="" loading="lazy">
   </a>
   <p class="c" style="margin:10px 0 0"><a class="btn" href="gallery.html">Open their wedding album ›</a></p>
  </section>
@@ -282,7 +295,7 @@ footer .small{color:#fffaf0}
   <p class="small" style="margin:8px auto 0;max-width:34ch" id="dressM"></p>
   <p class="small" style="margin:4px auto 0;max-width:34ch" id="dressW"></p>
   <div class="sw" id="sw"></div>
-  <figure class="pol attire-ref" tabindex="0" role="button"><img src="photos/attire.jpg" alt="Attire guide: formal casual outfits in brown, taupe, beige, cream and champagne for men and women" loading="lazy"><figcaption>Attire inspiration</figcaption></figure>
+  <figure class="pol attire-ref" tabindex="0" role="button"><img src="photos/attire.jpg?v=4" alt="Attire guide: formal casual outfits in brown, taupe, beige, cream and champagne for men and women" loading="lazy"></figure>
   <h2 class="script" style="margin-top:22px">Gifts</h2>
   <p style="margin:0" id="gifts"></p>
  </section>
@@ -315,7 +328,7 @@ footer .small{color:#fffaf0}
 
  <footer><p class="small" style="margin:0">With love,</p><p class="script" style="margin:0" id="sign"></p></footer>
 </main>
-<div id="lb" hidden role="dialog" aria-label="Photo"><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure><button id="lbClose" aria-label="Close photo">×</button></div>
+<div id="lb" hidden role="dialog" aria-label="Photo"><figure><img id="lbImg" alt=""></figure><button id="lbClose" aria-label="Close photo">×</button></div>
 <button id="music" hidden aria-label="Play music">♪</button>
 
 <script>
@@ -394,14 +407,14 @@ $("verseNote").textContent = "The same verse printed on their wedding invitation
 $("storyNote").textContent = "Their wedding day, " + thenYear + ".";
 $("map").href = CONFIG.mapUrl;
 $("dress").textContent = CONFIG.dress; $("dressM").textContent = CONFIG.dressMen || ""; $("dressW").textContent = CONFIG.dressWomen || ""; $("gifts").textContent = CONFIG.gifts;
-$("rsvpBy").textContent = "Kindly reply by " + CONFIG.rsvpBy;
+$("rsvpBy").textContent = "Kindly reply by " + CONFIG.rsvpBy; $("rsvpBy2").textContent = "Kindly reply by " + CONFIG.rsvpBy;
 $("sign").textContent = CONFIG.husband + " & " + CONFIG.wife;
 $("sw").innerHTML = CONFIG.swatches.map(c => `<i style="background:${c}"></i>`).join("");
 $("evWhen").textContent = PH({weekday:"long",month:"long",day:"numeric"}) + ", " + eventYear + " · " + PH({hour:"numeric",minute:"2-digit"}).toUpperCase();
 $("evPlace").textContent = CONFIG.venue; $("evAddr").textContent = CONFIG.address;
 if ($("story")) $("story").innerHTML = CONFIG.story.map(() => `<figure><img loading="lazy" alt=""><figcaption><b></b><span></span></figcaption></figure>`).join("");
 [...($("story") ? $("story").children : [])].forEach((f,i) => { const s = CONFIG.story[i];
-  f.querySelector("img").src = "photos/" + s[0] + ".jpg"; f.querySelector("img").alt = s[2];
+  f.querySelector("img").src = "photos/" + s[0] + ".jpg?v=4"; f.querySelector("img").alt = s[2];
   f.querySelector("b").textContent = s[1]; f.querySelector("span").textContent = s[2]; });
 
 /* personalise */
@@ -466,8 +479,8 @@ tick(); setInterval(tick, 1000);
 const tilt = i => [-6,4,-2.5,7,-4,2,-7,5,-1.5,3.5][i % 10];
 const pol = (p, i, cls) => { const f = document.createElement("figure"); f.className = "pol " + (cls || "");
   f.style.setProperty("--r", tilt(i) + "deg");
-  const img = document.createElement("img"); img.loading = "lazy"; img.src = "photos/" + p[0] + ".jpg"; img.alt = p[1] || "Wedding day photo";
-  f.appendChild(img); if (p[1]) { const c = document.createElement("figcaption"); c.textContent = p[1]; f.appendChild(c); }
+  const img = document.createElement("img"); img.loading = "lazy"; img.src = "photos/" + p[0] + ".jpg?v=4"; img.alt = p[1] || "Wedding day photo";
+  f.appendChild(img);
   f.tabIndex = 0; f.setAttribute("role","button"); return f; };
 let n = 0;
 document.querySelectorAll("#main > section").forEach(sec => {
@@ -484,8 +497,8 @@ document.querySelectorAll("#main > section").forEach(sec => {
 [...($("story") ? $("story").children : [])].forEach((f, i) => { f.classList.add("pol"); f.style.setProperty("--r", tilt(i + 5) + "deg"); f.tabIndex = 0; f.setAttribute("role","button"); });
 
 /* lightbox */
-const lb = $("lb"), lbImg = $("lbImg"), lbCap = $("lbCap");
-const openLb = f => { const i = f.querySelector("img"); lbImg.src = i.src; lbImg.alt = i.alt; lbCap.textContent = f.querySelector("figcaption") ? f.querySelector("figcaption").textContent : ""; lb.hidden = false; $("lbClose").focus(); };
+const lb = $("lb"), lbImg = $("lbImg");
+const openLb = f => { const i = f.querySelector("img"); lbImg.src = i.src; lbImg.alt = i.alt; lb.hidden = false; $("lbClose").focus(); };
 document.addEventListener("click", e => { const f = e.target.closest(".pol"); if (f) openLb(f); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") lb.hidden = true; const f = e.target.closest && e.target.closest(".pol"); if (f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openLb(f); } });
 lb.addEventListener("click", e => { if (e.target === lb || e.target.id === "lbClose") lb.hidden = true; });
