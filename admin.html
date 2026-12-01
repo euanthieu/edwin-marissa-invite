@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Invitations · Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm working tool for the family, same paper as the invitation.
+   IDEA: the host's guest book: one card per invitation, with seats, replies and a send button.
+   PICTURE: the list itself. COLOUR/TYPE: white, champagne, gold; green/red only for replies.
+   LAYOUT: stats strip, search + filters, invite cards; editor and share open as bottom sheets. */
+:root,:root[data-theme]{color-scheme:light;--bg:#f4f2ee;--paper:#fffefb;--ink:#3f372b;--soft:#857a68;--gold:#a88e64;--env:#d8c4a0;--line:#e6dccb;--yes:#2f6b2a;--yesbg:#e3efdc;--no:#9a3226;--nobg:#f6e0de}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+.script{font-family:"Pinyon Script",cursive;font-weight:400;color:var(--gold)}
+.wrap{max-width:860px;margin:0 auto;padding:0 14px 90px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--gold);background:var(--paper);color:var(--gold);font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.solid{background:var(--gold);color:#fff}
+.btn.sm{min-height:38px;padding:0 12px;font-size:15px}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.btn.danger{border-color:#d9a7a2;color:var(--no)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px 12px;font-size:17px}
+[hidden]{display:none!important}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(80,60,30,.08)}
+.login{width:min(380px,100%);padding:28px 24px;text-align:center;display:grid;gap:12px}
+.login h1{margin:0;font-size:46px;line-height:1}
+.login p{margin:0;color:var(--soft)}
+.err{color:var(--no);font-size:15px;min-height:1.2em;margin:0}
+/* top */
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0 8px}
+header h1{margin:0;font-size:38px;line-height:1}
+header p{margin:0;color:var(--soft);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.stat b{display:block;font-size:26px;line-height:1;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--soft)}
+.stat.y b{color:var(--yes)}.stat.n b{color:var(--no)}
+@media (min-width:640px){.stats{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.tools input{flex:1 1 180px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chip{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:15px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+/* invite cards */
+.list{display:grid;gap:8px}
+.inv{padding:12px 14px;display:grid;gap:8px}
+.inv-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.inv-names{font-size:20px;font-weight:700;line-height:1.2}
+.seats{flex:none;font-size:14px;font-weight:700;color:var(--gold);border:1px solid var(--env);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.people{display:flex;flex-wrap:wrap;gap:4px}
+.p{font-size:14px;border-radius:999px;padding:1px 9px;background:#f1ede5;color:var(--soft)}
+.p.y{background:var(--yesbg);color:var(--yes);font-weight:700}.p.n{background:var(--nobg);color:var(--no);font-weight:700}
+.inv-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sent{display:inline-flex;align-items:center;gap:6px;font-size:15px;cursor:pointer;margin-right:auto;min-height:38px}
+.sent input{width:20px;height:20px;min-height:0;accent-color:var(--gold)}
+.meta{font-size:14px;color:var(--soft)}
+.empty{text-align:center;color:var(--soft);padding:30px 10px}
+details.uninv{margin-top:18px}
+details.uninv summary{cursor:pointer;font-weight:700;font-size:18px;padding:8px 0;list-style-position:inside}
+.urow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.urow small{color:var(--soft)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 8px 20px rgba(80,60,30,.25)}
+/* sheets */
+.veil{position:fixed;inset:0;z-index:20;background:rgba(40,34,26,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:min(620px,100%);max-height:92vh;overflow:auto;background:var(--paper);border-radius:16px 16px 0 0;padding:16px 16px 20px;display:grid;gap:12px}
+@media (min-width:700px){.veil{align-items:center}.sheet{border-radius:14px}}
+.sheet h2{margin:0;font-size:36px;line-height:1}
+.sh-head{display:flex;justify-content:space-between;align-items:center}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;cursor:pointer}
+.lbl{font-weight:700;font-size:15px;margin:0 0 4px}
+.sel{display:grid;gap:6px}
+.selrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center}
+.kid{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--soft);white-space:nowrap}
+.kid input{width:18px;height:18px;min-height:0;accent-color:var(--gold)}
+.results{max-height:210px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.res{width:100%;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 12px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;font-size:17px}
+.res:last-child{border:0}
+.res small{color:var(--soft);font-size:13px;text-align:right}
+.res:hover,.res:focus-visible{background:#faf6ee}
+.newp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.newp .g{grid-column:1 / -1}
+.note{font-size:14px;color:var(--soft);margin:0}
+.linkbox{display:flex;gap:6px}
+.linkbox input{font-size:15px}
+.share-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+textarea{min-height:130px;resize:vertical;line-height:1.4}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:40;background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.confirm p{margin:0}
+.loading{text-align:center;color:var(--soft);padding:40px}
+</style>
+</head>
+<body>
+
+<!-- sign in -->
+<section id="login" hidden>
+ <form class="card login" id="loginForm">
+  <h1 class="script">Edwin &amp; Marissa</h1>
+  <p>Invitation admin</p>
+  <input type="password" id="pw" placeholder="Password" autocomplete="current-password" aria-label="Password" required>
+  <p class="err" id="loginErr" role="alert"></p>
+  <button class="btn solid" id="loginBtn" type="submit">Sign in</button>
+ </form>
+</section>
+
+<!-- app -->
+<div class="wrap" id="app" hidden>
+ <header>
+  <div><h1 class="script">Invitations</h1><p>Edwin &amp; Marissa · April 18, 2027</p></div>
+  <div style="display:flex;gap:6px"><button class="btn sm ghost" id="refresh" aria-label="Refresh">↻</button><button class="btn sm ghost" id="logout">Sign out</button></div>
+ </header>
+ <div class="stats" id="stats"></div>
+ <div class="tools"><input id="q" type="search" placeholder="Search names" aria-label="Search names"></div>
+ <div class="chips" id="filters" role="group" aria-label="Filter invites"></div>
+ <div class="list" id="list"><p class="loading">Loading guest list…</p></div>
+ <details class="uninv" id="uninvBox"><summary id="uninvSum"></summary><div id="uninv"></div></details>
+ <button class="btn solid fab" id="newBtn">+ New invite</button>
+</div>
+
+<!-- editor -->
+<div class="veil" id="edVeil" hidden>
+ <div class="sheet" role="dialog" aria-labelledby="edTitle">
+  <div class="sh-head"><h2 class="script" id="edTitle">New invite</h2><button class="x" data-close="edVeil" aria-label="Close">×</button></div>
+  <div>
+   <p class="lbl">On this invite <span id="edCount" class="note"></span></p>
+   <div class="sel" id="edSel"></div>
+   <p class="note" id="edEmpty">Nobody yet. Search the guest list or add a new person below.</p>
+  </div>
+  <div>
+   <p class="lbl">Add from the guest list</p>
+   <input id="edSearch" type="search" placeholder="Type a name…" aria-label="Search the guest list">
+   <div class="results" id="edResults" hidden></div>
+  </div>
+  <div>
+   <p class="lbl">Or add a new person</p>
+   <div class="newp">
+    <input id="npName" placeholder="Name" aria-label="New person's name">
+    <label class="kid"><input type="checkbox" id="npKid">Child</label>
+    <input class="g" id="npGroup" list="groupList" placeholder="Group (e.g. Church, Family)" aria-label="Group">
+    <datalist id="groupList"></datalist>
+    <button class="btn sm ghost g" id="npAdd" type="button">Add person</button>
+   </div>
+  </div>
+  <p class="err" id="edErr" role="alert"></p>
+  <button class="btn solid" id="edSave">Create invite</button>
+ </div>
+</div>
+
+<!-- share -->
+<div class="veil" id="shVeil" hidden>
+ <div class="sheet" role="dialog" aria-labelledby="shTitle">
+  <div class="sh-head"><h2 class="script" id="shTitle">Send invite</h2><button class="x" data-close="shVeil" aria-label="Close">×</button></div>
+  <p class="inv-names" id="shNames" style="margin:0"></p>
+  <div class="linkbox"><input id="shLink" readonly aria-label="Invite link"><button class="btn sm" id="shCopyLink">Copy link</button></div>
+  <div><p class="lbl">Message</p><textarea id="shMsg" aria-label="Message to send"></textarea></div>
+  <div class="share-grid">
+   <button class="btn solid" id="shNative">Share…</button>
+   <button class="btn" id="shCopyMsg">Copy message</button>
+   <a class="btn ghost" id="shWa" target="_blank" rel="noopener">WhatsApp</a>
+   <a class="btn ghost" id="shViber">Viber</a>
+  </div>
+  <p class="note">Messenger: tap Share… and choose Messenger, or Copy message and paste it in the chat. Sharing or copying marks the invite as sent.</p>
+ </div>
+</div>
+
+<!-- confirm -->
+<div class="veil" id="cfVeil" hidden>
+ <div class="sheet confirm" role="alertdialog" aria-labelledby="cfText">
+  <p id="cfText"></p>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" data-close="cfVeil">Cancel</button><button class="btn danger" id="cfOk">Remove invite</button></div>
+ </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const API = "https://script.google.com/macros/s/AKfycbxokotLWlqeHIZZ2Lh0C1wkpaiB8ICrRxJZS3USaVA2M-qvvoT5FZXw3m3E_jn1xbq8/exec";
+const EVENT = { couple: "Edwin & Marissa", when: "Sunday, April 18, 2027 at 3:00 PM", where: "Amare La Cucina, Outlook Drive, Baguio", rsvpBy: "March 31, 2027" };
+const KEY = "em-admin-token";
+const $ = id => document.getElementById(id);
+const el = (tag, props, ...kids) => { const n = document.createElement(tag); Object.entries(props || {}).forEach(([k, v]) => k.includes("-") ? n.setAttribute(k, v) : (n[k] = v)); kids.flat().forEach(k => k != null && n.append(k)); return n; };
+const joinNames = a => a.length < 2 ? (a[0] || "") : a.slice(0, -1).join(", ") + " & " + a[a.length - 1];
+let token = null; try { token = localStorage.getItem(KEY); } catch (e) {}
+let data = { guests: [], invites: {}, site: "" }, filter = "all";
+
+function toast(t){ const n = $("toast"); n.textContent = t; n.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => n.hidden = true, 2200); }
+async function api(action, payload){
+  const r = await fetch(API, { method: "POST", body: JSON.stringify(Object.assign({ action, token }, payload || {})) });
+  const j = await r.json();
+  if (!j.ok && j.error === "auth") { signOut(); throw new Error("Please sign in again."); }
+  if (!j.ok) throw new Error(j.error || "Something went wrong.");
+  return j;
+}
+
+/* ---------- sign in ---------- */
+function signOut(){ token = null; try { localStorage.removeItem(KEY); } catch (e) {} $("app").hidden = true; $("login").hidden = false; $("pw").value = ""; }
+$("logout").onclick = signOut;
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("loginErr").textContent = ""; $("loginBtn").disabled = true;
+  try {
+    const r = await fetch(API, { method: "POST", body: JSON.stringify({ action: "login", password: $("pw").value }) });
+    const j = await r.json();
+    if (!j.ok) throw new Error({ wrong: "That password isn't right.", locked: "Too many tries. Wait 10 minutes and try again.", nopassword: "No admin password yet. In the sheet, use Invitation > Set admin password." }[j.error] || "Couldn't sign in.");
+    token = j.token; try { localStorage.setItem(KEY, token); } catch (e) {}
+    start();
+  } catch (err) { $("loginErr").textContent = err.message.indexOf("fetch") > -1 ? "Can't reach the sheet. Check your connection." : err.message; }
+  $("loginBtn").disabled = false;
+});
+
+/* ---------- data ---------- */
+async function load(){
+  try { const j = await api("list"); data = j; render(); }
+  catch (err) { $("list").replaceChildren(el("p", { className: "empty", textContent: err.message })); }
+}
+function invites(){
+  const by = {};
+  data.guests.forEach(g => { if (g.code) (by[g.code] = by[g.code] || []).push(g); });
+  return Object.keys(by).map(code => ({ code, people: by[code], sent: (data.invites[code] || {}).sent || "", link: data.site.replace(/#.*$/, "") + "#" + code }));
+}
+const status = inv => { const y = inv.people.filter(p => p.rsvp === "Yes").length, n = inv.people.filter(p => p.rsvp === "No").length; return { y, n, w: inv.people.length - y - n }; };
+
+function render(){
+  const all = invites(), q = $("q").value.trim().toLowerCase();
+  const guestsOn = all.reduce((s, i) => s + i.people.length, 0);
+  const yes = data.guests.filter(g => g.code && g.rsvp === "Yes").length, no = data.guests.filter(g => g.code && g.rsvp === "No").length;
+  const stats = [["Invites", all.length], ["Sent", all.filter(i => i.sent).length], ["Seats", guestsOn], ["Coming", yes, "y"], ["Declined", no, "n"], ["Waiting", guestsOn - yes - no]];
+  $("stats").replaceChildren(...stats.map(([l, v, c]) => el("div", { className: "stat " + (c || "") }, el("b", { textContent: v }), el("span", { textContent: l }))));
+
+  const counts = { all: all.length, unsent: all.filter(i => !i.sent).length, waiting: all.filter(i => status(i).w).length, replied: all.filter(i => !status(i).w).length };
+  $("filters").replaceChildren(...[["all", "All"], ["unsent", "Not sent"], ["waiting", "Waiting reply"], ["replied", "Replied"]].map(([k, t]) =>
+    el("button", { className: "chip", textContent: t + " (" + counts[k] + ")", onclick: () => { filter = k; render(); } }, )).map((b, i) => { b.setAttribute("aria-pressed", ["all","unsent","waiting","replied"][i] === filter); return b; }));
+
+  let list = all.filter(i => filter === "all" || (filter === "unsent" && !i.sent) || (filter === "waiting" && status(i).w) || (filter === "replied" && !status(i).w));
+  if (q) list = list.filter(i => i.people.some(p => p.name.toLowerCase().includes(q)));
+  list.sort((a, b) => (a.sent ? 1 : 0) - (b.sent ? 1 : 0) || a.people[0].name.localeCompare(b.people[0].name));
+  $("list").replaceChildren(...(list.length ? list.map(card) : [el("p", { className: "empty", textContent: all.length ? "No invites match." : "No invites yet. Tap + New invite to make the first one." })]));
+
+  const un = data.guests.filter(g => !g.code && g.rsvp !== "Couple" && (!q || g.name.toLowerCase().includes(q)));
+  $("uninvSum").textContent = "Not invited yet (" + un.length + ")";
+  $("uninv").replaceChildren(...un.map(g => el("div", { className: "urow" },
+    el("span", {}, g.name + " ", el("small", { textContent: g.group + (g.kid ? " · child" : "") })),
+    el("button", { className: "btn sm", textContent: "Invite", onclick: () => openEditor(null, [g]) }))));
+  const groups = [...new Set(data.guests.map(g => g.group).filter(Boolean))];
+  $("groupList").replaceChildren(...groups.map(g => el("option", { value: g })));
+}
+
+function card(inv){
+  const s = status(inv);
+  const sentBox = el("input", { type: "checkbox", checked: !!inv.sent, onchange: e => setSent(inv, e.target.checked) });
+  return el("article", { className: "card inv" },
+    el("div", { className: "inv-top" },
+      el("div", { className: "inv-names", textContent: joinNames(inv.people.map(p => p.name)) }),
+      el("span", { className: "seats", textContent: inv.people.length + (inv.people.length === 1 ? " seat" : " seats") })),
+    el("div", { className: "people" }, inv.people.map(p => el("span", { className: "p " + (p.rsvp === "Yes" ? "y" : p.rsvp === "No" ? "n" : ""), textContent: (p.rsvp === "Yes" ? "✓ " : p.rsvp === "No" ? "✕ " : "• ") + p.name }))),
+    el("div", { className: "meta", textContent: s.w ? (s.w === inv.people.length ? "No reply yet" : s.w + " still to reply") : "Everyone replied" }),
+    el("div", { className: "inv-actions" },
+      el("label", { className: "sent" }, sentBox, inv.sent ? "Sent" : "Not sent"),
+      el("button", { className: "btn sm solid", textContent: "Send", onclick: () => openShare(inv) }),
+      el("button", { className: "btn sm ghost", textContent: "Copy link", onclick: () => copy(inv.link, "Link copied") }),
+      el("button", { className: "btn sm ghost", textContent: "Edit", onclick: () => openEditor(inv) }),
+      el("button", { className: "btn sm danger", textContent: "Remove", onclick: () => confirmRemove(inv) })));
+}
+
+async function setSent(inv, on){
+  const was = (data.invites[inv.code] || {}).sent;
+  data.invites[inv.code] = { sent: on ? new Date().toISOString() : "" }; render();
+  try { await api("sent", { code: inv.code, sent: on }); } catch (err) { data.invites[inv.code] = { sent: was }; render(); toast(err.message); }
+}
+async function copy(t, msg){ try { await navigator.clipboard.writeText(t); toast(msg); } catch (e) { toast("Couldn't copy. Press and hold to copy instead."); } }
+
+/* ---------- editor ---------- */
+let ed = { code: null, people: [] };
+function openEditor(inv, preset){
+  ed = { code: inv ? inv.code : null, people: (inv ? inv.people : preset || []).map(p => ({ row: p.row, name: p.name, kid: p.kid, group: p.group, was: p.code })) };
+  $("edTitle").textContent = inv ? "Edit invite" : "New invite"; $("edSave").textContent = inv ? "Save changes" : "Create invite";
+  $("edErr").textContent = ""; $("edSearch").value = ""; $("edResults").hidden = true; $("npName").value = ""; $("npKid").checked = false; $("npGroup").value = "";
+  drawSel(); $("edVeil").hidden = false; setTimeout(() => $("edSearch").focus(), 50);
+}
+function drawSel(){
+  $("edEmpty").hidden = ed.people.length > 0;
+  $("edCount").textContent = ed.people.length ? "· " + ed.people.length + (ed.people.length === 1 ? " seat" : " seats") : "";
+  $("edSel").replaceChildren(...ed.people.map((p, i) => el("div", { className: "selrow" },
+    el("input", { value: p.name, "aria-label": "Name", oninput: e => { p.name = e.target.value; } }),
+    el("label", { className: "kid" }, el("input", { type: "checkbox", checked: !!p.kid, onchange: e => { p.kid = e.target.checked; } }), "Child"),
+    el("button", { className: "x", textContent: "×", "aria-label": "Take off this invite", onclick: () => { ed.people.splice(i, 1); drawSel(); } }))));
+}
+$("edSearch").addEventListener("input", () => {
+  const q = $("edSearch").value.trim().toLowerCase(), box = $("edResults");
+  if (!q) { box.hidden = true; return; }
+  const inSel = new Set(ed.people.map(p => p.row));
+  const hits = data.guests.filter(g => !inSel.has(g.row) && g.rsvp !== "Couple" && g.name.toLowerCase().includes(q)).slice(0, 12);
+  box.replaceChildren(...(hits.length ? hits.map(g => {
+    const other = g.code && g.code !== ed.code ? invites().find(i => i.code === g.code) : null;
+    return el("button", { className: "res", type: "button", onclick: () => { ed.people.push({ row: g.row, name: g.name, kid: g.kid, group: g.group, was: g.code }); $("edSearch").value = ""; box.hidden = true; drawSel(); $("edSearch").focus(); } },
+      el("span", { textContent: g.name }), el("small", { textContent: other ? "moves from " + joinNames(other.people.map(p => p.name)) + "'s invite" : g.group }));
+  }) : [el("p", { className: "note", style: "padding:10px 12px", textContent: "Not on the list. Add them as a new person below." })]));
+  box.hidden = false;
+});
+$("npAdd").onclick = () => {
+  const name = $("npName").value.trim(); if (!name) { $("npName").focus(); return; }
+  ed.people.push({ name, kid: $("npKid").checked, group: $("npGroup").value.trim() });
+  $("npName").value = ""; $("npKid").checked = false; drawSel(); $("npName").focus();
+};
+$("npName").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("npAdd").click(); } });
+$("edSave").onclick = async () => {
+  const people = ed.people.filter(p => p.name.trim());
+  if (!people.length) { $("edErr").textContent = "Add at least one person."; return; }
+  const btn = $("edSave"); btn.disabled = true; btn.textContent = "Saving…"; $("edErr").textContent = "";
+  try {
+    const r = await api("save", { code: ed.code, members: people.map(p => ({ row: p.row || null, name: p.name.trim(), kid: !!p.kid, group: p.group || "" })) });
+    $("edVeil").hidden = true; await load();
+    const inv = invites().find(i => i.code === r.code);
+    toast(ed.code ? "Invite updated" : "Invite created"); if (!ed.code && inv) openShare(inv);
+  } catch (err) { $("edErr").textContent = err.message; }
+  btn.disabled = false; btn.textContent = ed.code ? "Save changes" : "Create invite";
+};
+$("newBtn").onclick = () => openEditor(null);
+
+/* ---------- share ---------- */
+let sh = null;
+function openShare(inv){
+  sh = inv; const names = inv.people.map(p => p.name), n = names.length;
+  $("shNames").textContent = joinNames(names) + " · " + n + (n === 1 ? " seat" : " seats");
+  $("shLink").value = inv.link;
+  $("shMsg").value = "Hi " + joinNames(names) + "!\n\nYou're invited to celebrate the 25th wedding anniversary of " + EVENT.couple + " on " + EVENT.when + " at " + EVENT.where + ".\n\n" +
+    (n === 1 ? "We've reserved a seat just for you." : "We've reserved " + n + " seats for you.") + " Please open your personal invitation and RSVP by " + EVENT.rsvpBy + ":\n" + inv.link;
+  $("shNative").hidden = !navigator.share;
+  syncShareLinks(); $("shVeil").hidden = false;
+}
+function syncShareLinks(){ const m = $("shMsg").value; $("shWa").href = "https://wa.me/?text=" + encodeURIComponent(m); $("shViber").href = "viber://forward?text=" + encodeURIComponent(m); }
+$("shMsg").addEventListener("input", syncShareLinks);
+const sentNow = () => { if (sh && !(data.invites[sh.code] || {}).sent) setSent(sh, true); };
+$("shCopyLink").onclick = () => copy($("shLink").value, "Link copied");
+$("shCopyMsg").onclick = async () => { await copy($("shMsg").value, "Message copied"); sentNow(); };
+$("shNative").onclick = async () => { try { await navigator.share({ text: $("shMsg").value }); sentNow(); } catch (e) {} };
+$("shWa").addEventListener("click", sentNow); $("shViber").addEventListener("click", sentNow);
+
+/* ---------- remove ---------- */
+let rm = null;
+function confirmRemove(inv){ rm = inv; $("cfText").textContent = "Remove the invite for " + joinNames(inv.people.map(p => p.name)) + "? Their link will stop working. They stay on your guest list."; $("cfVeil").hidden = false; }
+$("cfOk").onclick = async () => { const b = $("cfOk"); b.disabled = true; try { await api("remove", { code: rm.code }); $("cfVeil").hidden = true; toast("Invite removed"); await load(); } catch (err) { toast(err.message); } b.disabled = false; };
+
+/* ---------- misc ---------- */
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => $(b.dataset.close).hidden = true);
+document.querySelectorAll(".veil").forEach(v => v.addEventListener("click", e => { if (e.target === v) v.hidden = true; }));
+document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".veil").forEach(v => v.hidden = true); });
+$("q").addEventListener("input", render);
+$("refresh").onclick = () => { load(); toast("Refreshed"); };
+function start(){ $("login").hidden = true; $("app").hidden = false; load(); }
+if (token) start(); else $("login").hidden = false;
+}
+</script>
+</body>
+</html>
