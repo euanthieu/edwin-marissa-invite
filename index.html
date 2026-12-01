@@ -25,7 +25,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Cormorant Gar
  radial-gradient(90% 50% at 100% 40%,#fbfaf7 0,transparent 55%),
  linear-gradient(115deg,#efece6 0%,#f8f6f2 22%,#ebe7e0 38%,#faf8f5 55%,#eeebe5 72%,#f9f7f3 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .55 0 0 0 0 .48 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E")}
 body.locked{overflow:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(photos/bg-card.jpg?v=4) 6% center/cover no-repeat;opacity:.09;filter:saturate(.55) sepia(.15)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(photos/bg-card.jpg?v=5) 6% center/cover no-repeat;opacity:.09;filter:saturate(.55) sepia(.15)}
 @media (min-width:1000px){body::before{background-position:center;opacity:.08}}
 .script{font-family:"Pinyon Script",cursive;font-weight:400;color:var(--gold);line-height:1.1}
 h2.script{font-size:clamp(34px,8vw,44px);line-height:1;margin:0 0 8px;text-align:center}
@@ -251,7 +251,7 @@ footer .small{color:#fffaf0}
   <p class="to" id="to">You are warmly invited</p>
   <button class="env" id="env" aria-label="Open the invitation">
    <span class="back"></span>
-   <span class="letter"><img src="photos/envelope.jpg?v=4" alt=""><p>Edwin &amp; Marissa</p></span>
+   <span class="letter"><img src="photos/envelope.jpg?v=5" alt=""><p>Edwin &amp; Marissa</p></span>
    <span class="front"><i></i><i></i><i></i></span>
    <span class="flap"></span>
    <span class="mono">E&amp;M</span><span class="open-label">OPEN THE INVITATION</span><span class="seal"></span>
@@ -268,7 +268,7 @@ footer .small{color:#fffaf0}
   <p class="ann"><span class="for">for</span><span class="n25">25</span><span class="annlbl">Years</span><span class="annsub">Wedding Anniversary &amp; Birthdays</span></p>
   <p class="of">of</p>
   <h1 class="script names"><span id="n1"></span><em>and</em><span id="n2"></span></h1>
-  <div class="arch"><img src="photos/hero.jpg?v=4" alt="Edwin and Marissa on their wedding day, seated by the old wooden cart"></div>
+  <div class="arch"><img src="photos/hero.jpg?v=5" alt="Edwin and Marissa on their wedding day, seated by the old wooden cart"></div>
   <p class="lede">Join us as they renew the covenant they made before God <span id="yrsWord"></span> years ago, and celebrate both of their birthdays</p>
   <div class="date"><span id="dDay"></span><b class="big" id="dNum"></b><span id="dMon"></span></div>
   <p class="small c" id="dTime" style="margin:10px 0 0"></p>
@@ -305,7 +305,7 @@ footer .small{color:#fffaf0}
   <h2 class="script" id="sh">How it began</h2>
   <p class="small c" style="margin:-4px 0 10px" id="storyNote"></p>
   <a class="teaser" href="gallery.html" aria-label="Open their wedding album">
-   <img src="photos/06-aisle.jpg?v=4" alt="" loading="lazy"><img src="photos/07-kiss.jpg?v=4" alt="" loading="lazy"><img src="photos/11-carry.jpg?v=4" alt="" loading="lazy"><img src="photos/13-flowergirls.jpg?v=4" alt="" loading="lazy">
+   <img src="photos/06-aisle.jpg?v=5" alt="" loading="lazy"><img src="photos/07-kiss.jpg?v=5" alt="" loading="lazy"><img src="photos/11-carry.jpg?v=5" alt="" loading="lazy"><img src="photos/13-flowergirls.jpg?v=5" alt="" loading="lazy">
   </a>
   <p class="c" style="margin:10px 0 0"><a class="btn" href="gallery.html">Open their wedding album ›</a></p>
  </section>
@@ -316,7 +316,7 @@ footer .small{color:#fffaf0}
   <p class="small" style="margin:8px auto 0;max-width:34ch" id="dressM"></p>
   <p class="small" style="margin:4px auto 0;max-width:34ch" id="dressW"></p>
   <div class="sw" id="sw"></div>
-  <figure class="pol attire-ref" tabindex="0" role="button"><img src="photos/attire.jpg?v=4" alt="Attire guide: formal casual outfits in brown, taupe, beige, cream and champagne for men and women" loading="lazy"></figure>
+  <figure class="pol attire-ref" tabindex="0" role="button"><img src="photos/attire.jpg?v=5" alt="Attire guide: formal casual outfits in brown, taupe, beige, cream and champagne for men and women" loading="lazy"></figure>
   <h2 class="script" style="margin-top:22px">Gifts</h2>
   <p style="margin:0" id="gifts"></p>
  </section>
@@ -383,12 +383,14 @@ const CONFIG = {
   },
   // Photos scattered around each card: [file in photos/, short caption]
   scatter: {
-    "s-verse":  [["15-robe","Getting ready"],["16-window","At the window"],["17-groom","The groom"]],
-    "s-count":  [["27-perfume","Last touches"],["18-train","That train"]],
-    "s-when":   [["28-altargroom","At the altar"],["19-kiss","Sealed"],["20-look","A look back"]],
-    "s-attire": [["26-girls","Her bridesmaids"],["24-garter","The garter toss"],["23-gifts","Opening gifts"]],
-    "rsvp":     [["22-teacup","Gifts"],["21-feedher","His turn"],["25-altar","Mr. & Mrs."]]
+    "s-verse":  [["15-robe"],["16-window"],["17-groom"],["31-entourage1"]],
+    "s-count":  [["27-perfume"],["18-train"],["43-entourage5"],["32-entourage2"]],
+    "s-when":   [["28-altargroom"],["19-kiss"],["20-look"],["33-entourage3"]],
+    "s-story":  [["36-group1"],["38-group3"],["37-group2"],["42-cakegift"]],
+    "s-attire": [["26-girls"],["24-garter"],["23-gifts"],["44-entourage6"],["34-entourage4"]],
+    "rsvp":     [["22-teacup"],["21-feedher"],["25-altar"],["39-table1"],["40-table2"],["41-table3"]]
   },
+
   story: [
     ["01-veil","Arriving","On her way to say yes"],
     ["02-gown","Getting ready","The gown, the shoes, the nerves"],
@@ -435,7 +437,7 @@ $("evWhen").textContent = PH({weekday:"long",month:"long",day:"numeric"}) + ", "
 $("evPlace").textContent = CONFIG.venue; $("evAddr").textContent = CONFIG.address;
 if ($("story")) $("story").innerHTML = CONFIG.story.map(() => `<figure><img loading="lazy" alt=""><figcaption><b></b><span></span></figcaption></figure>`).join("");
 [...($("story") ? $("story").children : [])].forEach((f,i) => { const s = CONFIG.story[i];
-  f.querySelector("img").src = "photos/" + s[0] + ".jpg?v=4"; f.querySelector("img").alt = s[2];
+  f.querySelector("img").src = "photos/" + s[0] + ".jpg?v=5"; f.querySelector("img").alt = s[2];
   f.querySelector("b").textContent = s[1]; f.querySelector("span").textContent = s[2]; });
 
 /* personalise */
@@ -518,7 +520,7 @@ tick(); setInterval(tick, 1000);
 const tilt = i => [-6,4,-2.5,7,-4,2,-7,5,-1.5,3.5][i % 10];
 const pol = (p, i, cls) => { const f = document.createElement("figure"); f.className = "pol " + (cls || "");
   f.style.setProperty("--r", tilt(i) + "deg");
-  const img = document.createElement("img"); img.loading = "lazy"; img.src = "photos/" + p[0] + ".jpg?v=4"; img.alt = p[1] || "Wedding day photo";
+  const img = document.createElement("img"); img.loading = "lazy"; img.src = "photos/" + p[0] + ".jpg?v=5"; img.alt = p[1] || "Wedding day photo";
   f.appendChild(img);
   f.tabIndex = 0; f.setAttribute("role","button"); return f; };
 let n = 0;

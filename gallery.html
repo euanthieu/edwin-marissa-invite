@@ -14,7 +14,7 @@
 :root,:root[data-theme]{color-scheme:light;--bg:#f4f2ee;--paper:#fffefb;--ink:#4a4134;--soft:#8a7f6e;--gold:#a88e64;--line:#e6dccb}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(photos/bg-card.jpg?v=4) 6% center/cover no-repeat;opacity:.07;filter:saturate(.55)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(photos/bg-card.jpg?v=5) 6% center/cover no-repeat;opacity:.07;filter:saturate(.55)}
 header{text-align:center;padding:22px 16px 14px;position:relative}
 .back{position:absolute;left:12px;top:14px;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font:600 15px "Cormorant Garamond",serif;background:var(--paper)}
 h1{font-family:"Pinyon Script",cursive;font-weight:400;color:var(--gold);font-size:clamp(40px,10vw,58px);line-height:1.1;margin:44px 0 0}
@@ -60,12 +60,12 @@ footer a{color:var(--gold);font-weight:600}
 
 <script>
 {
-const PHOTOS = [["01-veil", 1200, 858], ["15-robe", 1000, 711], ["27-perfume", 1000, 705], ["02-gown", 1200, 845], ["16-window", 1000, 693], ["05-mother", 1188, 1200], ["04-bridesmaids", 1200, 853], ["26-girls", 1000, 718], ["03-groom", 1200, 762], ["17-groom", 745, 1000], ["28-altargroom", 1000, 640], ["13-flowergirls", 903, 1200], ["06-aisle", 851, 1200], ["19-kiss", 1000, 704], ["envelope", 1200, 858], ["hero", 888, 1200], ["07-kiss", 1200, 772], ["08-doves", 921, 1200], ["18-train", 1000, 636], ["12-train", 1200, 858], ["20-look", 737, 1000], ["14-parents", 862, 1200], ["25-altar", 885, 1000], ["09-cake", 1200, 840], ["10-feed", 1200, 757], ["21-feedher", 1000, 690], ["11-carry", 877, 1200], ["22-teacup", 1000, 683], ["23-gifts", 1000, 697], ["24-garter", 751, 1000]];
+const PHOTOS = [["01-veil", 1200, 858], ["15-robe", 1000, 711], ["27-perfume", 1000, 705], ["02-gown", 1200, 845], ["16-window", 1000, 693], ["05-mother", 1188, 1200], ["04-bridesmaids", 1200, 853], ["26-girls", 1000, 718], ["03-groom", 1200, 762], ["17-groom", 745, 1000], ["28-altargroom", 1000, 640], ["13-flowergirls", 903, 1200], ["31-entourage1", 1600, 1106], ["32-entourage2", 1600, 1109], ["33-entourage3", 1600, 1114], ["34-entourage4", 1600, 1085], ["35-entourage7", 1572, 1110], ["43-entourage5", 1600, 1117], ["44-entourage6", 1600, 1132], ["06-aisle", 851, 1200], ["19-kiss", 1000, 704], ["envelope", 1200, 858], ["hero", 888, 1200], ["25-altar", 1241, 1600], ["07-kiss", 1200, 772], ["08-doves", 921, 1200], ["18-train", 1000, 636], ["12-train", 1200, 858], ["20-look", 737, 1000], ["14-parents", 862, 1200], ["36-group1", 1600, 1008], ["37-group2", 1600, 1070], ["38-group3", 1600, 1140], ["09-cake", 1200, 840], ["10-feed", 1200, 757], ["21-feedher", 1000, 690], ["42-cakegift", 1600, 1103], ["11-carry", 877, 1200], ["39-table1", 1600, 1122], ["40-table2", 1600, 1119], ["41-table3", 1600, 1127], ["22-teacup", 1000, 683], ["23-gifts", 1000, 697], ["24-garter", 751, 1000], ["50-card-cover", 1256, 1600], ["51-card-open", 1600, 1185], ["52-card-inside", 1600, 1093], ["53-card-entourage", 659, 1600], ["54-card-sponsors", 676, 1600]];
 const $ = id => document.getElementById(id);
 const wall = $("wall"), track = $("track"), v = $("v");
 PHOTOS.forEach(([f, w, h], i) => {
   const b = document.createElement("button"); b.setAttribute("aria-label", "Open photo " + (i + 1));
-  const img = document.createElement("img"); img.src = "photos/" + f + ".jpg?v=4"; img.width = w; img.height = h; img.loading = i < 6 ? "eager" : "lazy"; img.alt = "Wedding photo " + (i + 1);
+  const img = document.createElement("img"); img.src = "photos/" + f + ".jpg?v=5"; img.width = w; img.height = h; img.loading = i < 6 ? "eager" : "lazy"; img.alt = "Wedding photo " + (i + 1);
   b.appendChild(img); b.onclick = () => open(i); wall.appendChild(b);
   const fig = document.createElement("figure"); const big = document.createElement("img"); big.loading = "lazy"; big.src = img.src; big.alt = img.alt; fig.appendChild(big); track.appendChild(fig);
 });
