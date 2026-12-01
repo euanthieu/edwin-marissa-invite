@@ -83,6 +83,18 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 40px}
 .n25 sup{font-size:.32em;vertical-align:top;position:relative;top:.35em;margin-left:2px;letter-spacing:0}
 .annlbl{font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);margin-top:6px}
 .of{margin:8px 0 0;font-family:"Pinyon Script",cursive;color:var(--gold);font-size:26px;line-height:1}
+.pass{position:relative;margin:18px auto 0;max-width:340px;background:#faf5ea;border:1px dashed var(--gold);border-radius:6px;padding:14px 18px 12px;text-align:center}
+.pass::before,.pass::after{content:"";position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--paper);border:1px dashed var(--gold)}
+.pass::before{left:-10px;clip-path:inset(0 0 0 50%)}.pass::after{right:-10px;clip-path:inset(0 50% 0 0)}
+.pass-k{margin:0;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.pass-names{list-style:none;margin:6px 0 4px;padding:0;font-size:21px;font-weight:600;line-height:1.3}
+.pass-names small{font-weight:400;font-size:14px;color:var(--soft);margin-left:6px}
+.pass-n{margin:4px 0 0;display:flex;align-items:baseline;justify-content:center;gap:8px;border-top:1px solid var(--line);padding-top:8px}
+.pass-n b{font-size:44px;font-weight:500;color:var(--gold);line-height:1}
+.pass-n span{font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+.pass-note{margin:6px 0 0;font-size:15px;color:var(--soft);line-height:1.4}
+.to .seatsline{display:block;margin-top:4px;font-family:"Cormorant Garamond",serif;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.closed{text-align:center;margin:0;font-size:18px}
 .hero-rsvp{margin:14px 0 0;display:flex;flex-direction:column;align-items:center;gap:6px}
 .hero-rsvp .btn{min-width:160px;letter-spacing:.12em}
 .names{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(28px,7.4vw,38px);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:6px 0 8px;line-height:1.25}
@@ -257,6 +269,12 @@ footer .small{color:#fffaf0}
   <div class="date"><span id="dDay"></span><b class="big" id="dNum"></b><span id="dMon"></span></div>
   <p class="small c" id="dTime" style="margin:10px 0 0"></p>
   <div class="years"><hr><span id="span"></span><hr></div>
+  <div class="pass" id="pass" hidden>
+   <p class="pass-k">Reserved for</p>
+   <ul class="pass-names" id="passNames"></ul>
+   <p class="pass-n"><b id="passCount"></b><span id="passWord"></span></p>
+   <p class="pass-note" id="passNote"></p>
+  </div>
   <p class="hero-rsvp"><a class="btn solid" href="#rsvp">RSVP</a><span class="small" id="rsvpBy2"></span></p>
  </section>
 
@@ -351,6 +369,7 @@ const CONFIG = {
   gifts: "Your presence is the greatest gift. If you wish to give, a blessing in an envelope will be lovingly received.",
   rsvpBy: "March 31, 2027",
     // Paste your Google Apps Script web app URL here (see SETUP.md). Empty = preview mode, replies are not saved.
+  openRsvp: false,   // true = the general link (no #code) can also RSVP
   scriptUrl: "https://script.google.com/macros/s/AKfycbxokotLWlqeHIZZ2Lh0C1wkpaiB8ICrRxJZS3USaVA2M-qvvoT5FZXw3m3E_jn1xbq8/exec",
   music: "",   // optional, e.g. "music/our-song.mp3"
   // Personal links: share yoursite.com/#tita-nena. Codes: lowercase letters, numbers, hyphens.
@@ -421,9 +440,18 @@ if ($("story")) $("story").innerHTML = CONFIG.story.map(() => `<figure><img load
 function applyGuest(){
   if (!guest || !guest.members || !guest.members.length) return;
   const names = guest.members.map(m => m.name), label = joinNames(names), n = names.length;
+  const seatTxt = n + (n === 1 ? " seat" : " seats");
   const to = $("to"); to.textContent = "Specially prepared for"; const b = document.createElement("b"); b.textContent = label; to.appendChild(b);
+  const sl = document.createElement("span"); sl.className = "seatsline"; sl.textContent = seatTxt + " reserved"; to.appendChild(sl);
+  const pl = $("passNames"); pl.textContent = "";
+  guest.members.forEach(m => { const li = document.createElement("li"); li.textContent = m.name; if (m.kid) { const k = document.createElement("small"); k.textContent = "child"; li.appendChild(k); } pl.appendChild(li); });
+  $("passCount").textContent = n; $("passWord").textContent = n === 1 ? "seat" : "seats";
+  $("passNote").textContent = n === 1
+    ? "This seat is reserved just for you. As this is an intimate celebration, we kindly ask that the invitation not be extended to others."
+    : "These seats are reserved for the names above. As this is an intimate celebration, we kindly ask that only those named attend.";
+  $("pass").hidden = false;
   $("greet").textContent = "Dear " + label + ","; $("greet").hidden = false;
-  $("reserved").textContent = "We have reserved " + (n === 1 ? "a seat" : n + " seats") + " in your honour."; $("reserved").hidden = false;
+  $("reserved").textContent = "Your invitation is for " + seatTxt + ". Please reply for each person below."; $("reserved").hidden = false;
   $("openRsvp").hidden = true; $("people").hidden = false;
   const list = $("peopleList"); list.textContent = "";
   guest.members.forEach((m, i) => {
@@ -447,7 +475,16 @@ async function lookup(){
       if (j && j.members && j.members.length) guest = { members: j.members.map(m => ({ name: String(m.name), kid: !!m.kid })) };
     } catch(e) {}
   }
-  applyGuest(); restore();
+  applyGuest();
+  if ((!guest || !guest.members) && !CONFIG.openRsvp) {
+    form.hidden = true;
+    const c = document.createElement("p"); c.className = "closed";
+    c.textContent = "Replies are made through your personal invitation link. If you can't find yours, please message the family and we'll send it again.";
+    $("rsvp").insertBefore(c, $("thanks"));
+    document.querySelectorAll(".hero-rsvp").forEach(e => e.hidden = true);
+    return;
+  }
+  restore();
 }
 
 /* envelope */
