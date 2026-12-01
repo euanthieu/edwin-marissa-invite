@@ -106,6 +106,8 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 40px}
 .stay-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 0}
 .stay-more{margin:12px 0 0;font-size:16px;color:var(--soft)}
 .stay-more a{font-weight:600}
+.yt{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000;box-shadow:0 8px 20px rgba(80,60,30,.14)}
+.yt iframe,.yt>div{position:absolute;inset:0;width:100%;height:100%;border:0}
 .hero-rsvp{margin:14px 0 0;display:flex;flex-direction:column;align-items:center;gap:6px}
 .hero-rsvp .btn{min-width:160px;letter-spacing:.12em}
 .names{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(28px,7.4vw,38px);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:6px 0 8px;line-height:1.25}
@@ -290,6 +292,12 @@ footer .small{color:#fffaf0}
   <p class="hero-rsvp"><a class="btn solid" href="#rsvp">RSVP</a><span class="small" id="rsvpBy2"></span></p>
  </section>
 
+ <section class="sheet rise" id="s-song" aria-labelledby="songh">
+  <h2 class="script" id="songh">Their song</h2>
+  <p class="small c" style="margin:-2px 0 10px">Born For You · David Pomeranz</p>
+  <div class="yt"><div id="ytp"></div></div>
+ </section>
+
  <section class="sheet rise" id="s-verse">
   <svg class="flower" viewBox="0 0 64 64" aria-hidden="true"><use href="#daff"/></svg>
   <p class="verse">“So they are no longer two but one. Therefore, what God has joined together, let man not separate.”<cite>Matthew 19:6</cite></p>
@@ -395,7 +403,8 @@ const CONFIG = {
     // Paste your Google Apps Script web app URL here (see SETUP.md). Empty = preview mode, replies are not saved.
   openRsvp: false,   // true = the general link (no #code) can also RSVP
   scriptUrl: "https://script.google.com/macros/s/AKfycbwthoAUQ-mQ5AUJPctUdSB9ojD9AHDU_1UITryGGgDcGfj7yxmKlFvMhsqqnanDOBKb/exec",
-  music: "",   // optional background music, e.g. "music/our-song.m4a"
+  music: "",   // optional background music file, e.g. "music/our-song.m4a"
+  youtube: "KimssgUuf7k",   // "Born For You" (official lyric video); starts when the envelope opens
   // Personal links: share yoursite.com/#tita-nena. Codes: lowercase letters, numbers, hyphens.
   // With scriptUrl set, guests are looked up in the "Guests" tab of your sheet instead.
   guests: {   // preview only; the live site reads the Guests tab
@@ -519,6 +528,7 @@ function openEnv(){
   env.classList.add("open"); env.parentNode.classList.add("opening");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   setTimeout(() => { gate.classList.add("gone"); document.body.classList.remove("locked"); $("main").removeAttribute("aria-hidden"); window.scrollTo(0,0); revealAll(); }, reduce ? 50 : 1900);
+  if (yt.player && yt.ready) { try { yt.player.setVolume(60); yt.player.playVideo(); } catch(e){} } else yt.pending = true;
   if (audio) { audio.volume = 0.7; audio.play().then(() => { $("music").textContent = "❚❚"; $("music").setAttribute("aria-label","Pause music"); }).catch(() => {}); }
 }
 env.addEventListener("click", openEnv);
@@ -565,9 +575,27 @@ document.addEventListener("click", e => { const f = e.target.closest(".pol"); if
 document.addEventListener("keydown", e => { if (e.key === "Escape") lb.hidden = true; const f = e.target.closest && e.target.closest(".pol"); if (f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openLb(f); } });
 lb.addEventListener("click", e => { if (e.target === lb || e.target.id === "lbClose") lb.hidden = true; });
 
-/* music */
+/* their song: official YouTube video, started by the envelope tap */
+const yt = { player: null, ready: false, pending: false };
+const mBtn = $("music");
+const setBtn = playing => { mBtn.textContent = playing ? "❚❚" : "♪"; mBtn.setAttribute("aria-label", playing ? "Pause music" : "Play music"); };
+if (CONFIG.youtube) {
+  window.onYouTubeIframeAPIReady = () => {
+    yt.player = new YT.Player("ytp", {
+      host: "https://www.youtube-nocookie.com", videoId: CONFIG.youtube,
+      playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
+      events: {
+        onReady: () => { yt.ready = true; mBtn.hidden = false; if (yt.pending) { yt.player.setVolume(60); yt.player.playVideo(); } },
+        onStateChange: e => { setBtn(e.data === 1 || e.data === 3); if (e.data === 0) yt.player.playVideo(); }
+      }
+    });
+  };
+  const tag = document.createElement("script"); tag.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(tag);
+  mBtn.onclick = () => { if (!yt.ready) return; const st = yt.player.getPlayerState(); if (st === 1 || st === 3) yt.player.pauseVideo(); else yt.player.playVideo(); };
+}
+/* music file (optional) */
 let audio = null;
-if (CONFIG.music) { audio = new Audio(CONFIG.music); audio.loop = true; const m = $("music"); m.hidden = false;
+if (CONFIG.music && !CONFIG.youtube) { audio = new Audio(CONFIG.music); audio.loop = true; const m = $("music"); m.hidden = false;
   m.onclick = () => { if (audio.paused) { audio.play().catch(()=>{}); m.textContent = "❚❚"; m.setAttribute("aria-label","Pause music"); } else { audio.pause(); m.textContent = "♪"; m.setAttribute("aria-label","Play music"); } }; }
 
 /* RSVP */
