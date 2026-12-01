@@ -106,7 +106,7 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 40px}
 .stay-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 0}
 .stay-more{margin:12px 0 0;font-size:16px;color:var(--soft)}
 .stay-more a{font-weight:600}
-.yt{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000;box-shadow:0 8px 20px rgba(80,60,30,.14)}
+.yt{position:fixed;left:0;bottom:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none;z-index:-1}
 .yt iframe,.yt>div{position:absolute;inset:0;width:100%;height:100%;border:0}
 .hero-rsvp{margin:14px 0 0;display:flex;flex-direction:column;align-items:center;gap:6px}
 .hero-rsvp .btn{min-width:160px;letter-spacing:.12em}
@@ -292,12 +292,6 @@ footer .small{color:#fffaf0}
   <p class="hero-rsvp"><a class="btn solid" href="#rsvp">RSVP</a><span class="small" id="rsvpBy2"></span></p>
  </section>
 
- <section class="sheet rise" id="s-song" aria-labelledby="songh">
-  <h2 class="script" id="songh">Their song</h2>
-  <p class="small c" style="margin:-2px 0 10px">Born For You · David Pomeranz</p>
-  <div class="yt"><div id="ytp"></div></div>
- </section>
-
  <section class="sheet rise" id="s-verse">
   <svg class="flower" viewBox="0 0 64 64" aria-hidden="true"><use href="#daff"/></svg>
   <p class="verse">“So they are no longer two but one. Therefore, what God has joined together, let man not separate.”<cite>Matthew 19:6</cite></p>
@@ -379,6 +373,7 @@ footer .small{color:#fffaf0}
  <footer><p class="small" style="margin:0">With love,</p><p class="script" style="margin:0" id="sign"></p></footer>
 </main>
 <div id="lb" hidden role="dialog" aria-label="Photo"><figure><img id="lbImg" alt=""></figure><button id="lbClose" aria-label="Close photo">×</button></div>
+<div class="yt" aria-hidden="true"><div id="ytp"></div></div>
 <button id="music" hidden aria-label="Play music">♪</button>
 
 <script>
