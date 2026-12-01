@@ -106,6 +106,7 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 40px}
 .stay-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 0}
 .stay-more{margin:12px 0 0;font-size:16px;color:var(--soft)}
 .stay-more a{font-weight:600}
+#songPrompt{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:21;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--gold);background:var(--paper);color:var(--gold);font:600 16px "Cormorant Garamond",serif;box-shadow:0 6px 16px rgba(0,0,0,.15);cursor:pointer;animation:pulse 2.4s ease-in-out infinite}
 .yt{position:fixed;left:0;bottom:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none;z-index:-1}
 .yt iframe,.yt>div{position:absolute;inset:0;width:100%;height:100%;border:0}
 .hero-rsvp{margin:14px 0 0;display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -374,6 +375,7 @@ footer .small{color:#fffaf0}
 </main>
 <div id="lb" hidden role="dialog" aria-label="Photo"><figure><img id="lbImg" alt=""></figure><button id="lbClose" aria-label="Close photo">×</button></div>
 <div class="yt" aria-hidden="true"><div id="ytp"></div></div>
+<button id="songPrompt" hidden>♪ Tap to play their song</button>
 <button id="music" hidden aria-label="Play music">♪</button>
 
 <script>
@@ -523,7 +525,7 @@ function openEnv(){
   env.classList.add("open"); env.parentNode.classList.add("opening");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   setTimeout(() => { gate.classList.add("gone"); document.body.classList.remove("locked"); $("main").removeAttribute("aria-hidden"); window.scrollTo(0,0); revealAll(); }, reduce ? 50 : 1900);
-  if (yt.player && yt.ready) { try { yt.player.setVolume(60); yt.player.playVideo(); } catch(e){} } else yt.pending = true;
+  if (yt.player && yt.ready) startSong(); else yt.pending = true;
   if (audio) { audio.volume = 0.7; audio.play().then(() => { $("music").textContent = "❚❚"; $("music").setAttribute("aria-label","Pause music"); }).catch(() => {}); }
 }
 env.addEventListener("click", openEnv);
@@ -580,14 +582,26 @@ if (CONFIG.youtube) {
       host: "https://www.youtube-nocookie.com", videoId: CONFIG.youtube,
       playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
       events: {
-        onReady: () => { yt.ready = true; mBtn.hidden = false; if (yt.pending) { yt.player.setVolume(60); yt.player.playVideo(); } },
-        onStateChange: e => { setBtn(e.data === 1 || e.data === 3); if (e.data === 0) yt.player.playVideo(); }
+        onReady: () => { yt.ready = true; mBtn.hidden = false;
+          if (yt.pending) startSong(); else { try { yt.player.mute(); yt.player.playVideo(); } catch(e){} } },
+        onStateChange: e => { setBtn((e.data === 1 || e.data === 3) && !yt.player.isMuted()); if (e.data === 0) yt.player.playVideo(); }
       }
     });
   };
   const tag = document.createElement("script"); tag.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(tag);
-  mBtn.onclick = () => { if (!yt.ready) return; const st = yt.player.getPlayerState(); if (st === 1 || st === 3) yt.player.pauseVideo(); else yt.player.playVideo(); };
+  mBtn.onclick = () => { hidePrompt(); if (!yt.ready) return; const st = yt.player.getPlayerState();
+    if (yt.player.isMuted()) { yt.player.unMute(); yt.player.setVolume(60); yt.player.playVideo(); setBtn(true); }
+    else if (st === 1 || st === 3) { yt.player.pauseVideo(); setBtn(false); } else { yt.player.playVideo(); setBtn(true); } };
 }
+function startSong(){
+  try { yt.player.seekTo(0, true); yt.player.unMute(); yt.player.setVolume(60); yt.player.playVideo(); } catch(e){}
+  // some phones (mostly iPhones) still block sound: offer a one-tap fallback
+  setTimeout(() => { try { const st = yt.player.getPlayerState(); if (yt.player.isMuted() || (st !== 1 && st !== 3)) showPrompt(); } catch(e){ showPrompt(); } }, 1800);
+}
+const prompt = $("songPrompt");
+function showPrompt(){ prompt.hidden = false; }
+function hidePrompt(){ prompt.hidden = true; }
+prompt.onclick = () => { hidePrompt(); try { yt.player.unMute(); yt.player.setVolume(60); yt.player.playVideo(); } catch(e){} };
 /* music file (optional) */
 let audio = null;
 if (CONFIG.music && !CONFIG.youtube) { audio = new Audio(CONFIG.music); audio.loop = true; const m = $("music"); m.hidden = false;
