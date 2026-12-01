@@ -78,9 +78,12 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 40px}
 .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .pre{font-size:17px;color:var(--soft);margin:0}
 .inv{margin:0;font-size:18px;color:var(--soft)}
+.faith{margin:2px 0 0;font-family:"Pinyon Script",cursive;color:var(--gold);font-size:clamp(38px,10vw,50px);line-height:1.15}
+.for{font-size:18px;color:var(--soft);margin:2px 0 -4px}
 .ann{margin:0;display:flex;flex-direction:column;align-items:center;line-height:1}
 .n25{font-family:"Playfair Display","Cormorant Garamond",serif;font-weight:400;color:var(--gold);font-size:clamp(92px,26vw,132px);line-height:1;letter-spacing:-.02em;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;padding-bottom:.04em}
 .n25 sup{font-size:.32em;vertical-align:top;position:relative;top:.35em;margin-left:2px;letter-spacing:0}
+.annsub{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-top:4px}
 .annlbl{font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);margin-top:10px;line-height:1.3}
 .of{margin:8px 0 0;font-family:"Pinyon Script",cursive;color:var(--gold);font-size:26px;line-height:1}
 .pass{position:relative;margin:18px auto 0;max-width:340px;background:#faf5ea;border:1px dashed var(--gold);border-radius:6px;padding:14px 18px 12px;text-align:center}
@@ -260,8 +263,9 @@ footer .small{color:#fffaf0}
 <main id="main" aria-hidden="true">
  <section class="sheet hero rise" id="s-hero">
   <p class="pre" id="greet" hidden></p>
-  <p class="pre inv">You're invited to the</p>
-  <p class="ann"><span class="n25">25<sup>th</sup></span><span class="annlbl">Wedding Anniversary</span></p>
+  <p class="pre inv">You are invited to the celebration of</p>
+  <p class="faith">God's faithfulness</p>
+  <p class="ann"><span class="for">for</span><span class="n25">25</span><span class="annlbl">Years</span><span class="annsub">Wedding Anniversary</span></p>
   <p class="of">of</p>
   <h1 class="script names"><span id="n1"></span><em>and</em><span id="n2"></span></h1>
   <div class="arch"><img src="photos/hero.jpg?v=4" alt="Edwin and Marissa on their wedding day, seated by the old wooden cart"></div>

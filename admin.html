@@ -330,7 +330,7 @@ function openShare(inv){
   sh = inv; const names = inv.people.map(p => p.name), n = names.length;
   $("shNames").textContent = joinNames(names) + " · " + n + (n === 1 ? " seat" : " seats");
   $("shLink").value = inv.link;
-  $("shMsg").value = "Hi " + joinNames(names) + "!\n\nYou're invited to celebrate the 25th wedding anniversary of " + EVENT.couple + " on " + EVENT.when + " at " + EVENT.where + ".\n\n" +
+  $("shMsg").value = "Hi " + joinNames(names) + "!\n\nYou are invited to the celebration of God's faithfulness: 25 years of marriage of " + EVENT.couple + ", on " + EVENT.when + " at " + EVENT.where + ".\n\n" +
     (n === 1 ? "We've reserved a seat just for you." : "We've reserved " + n + " seats for you.") + " Please open your personal invitation and RSVP by " + EVENT.rsvpBy + ":\n" + inv.link;
   $("shNative").hidden = !navigator.share;
   syncShareLinks(); $("shVeil").hidden = false;
