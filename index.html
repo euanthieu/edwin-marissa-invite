@@ -98,6 +98,14 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 40px}
 .pass-note{margin:6px 0 0;font-size:15px;color:var(--soft);line-height:1.4}
 .to .seatsline{display:block;margin-top:4px;font-family:"Cormorant Garamond",serif;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
 .closed{text-align:center;margin:0;font-size:18px}
+.stay-lede{margin:0;color:var(--soft);font-size:17px}
+.stay-name{margin:2px 0 6px;text-align:center;font-weight:500;font-size:clamp(24px,6vw,30px);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.stay-why{margin:0 auto 12px;max-width:40ch;text-wrap:balance;line-height:1.45}
+.stay-poster{display:block;max-width:360px;margin:0 auto;border-radius:6px;overflow:hidden;box-shadow:0 10px 24px rgba(80,60,30,.16)}
+.stay-poster img{display:block;width:100%;height:auto}
+.stay-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 0}
+.stay-more{margin:12px 0 0;font-size:16px;color:var(--soft)}
+.stay-more a{font-weight:600}
 .hero-rsvp{margin:14px 0 0;display:flex;flex-direction:column;align-items:center;gap:6px}
 .hero-rsvp .btn{min-width:160px;letter-spacing:.12em}
 .names{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(28px,7.4vw,38px);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:6px 0 8px;line-height:1.25}
@@ -299,6 +307,19 @@ footer .small{color:#fffaf0}
   <h2 class="script" id="wh">When &amp; where</h2>
   <div class="ev"><h3 id="evTitle">Renewal of Vows &amp; Reception</h3><p><b id="evWhen"></b></p><p id="evPlace"></p><p class="small" id="evAddr"></p></div>
   <p class="c" style="margin:10px 0 0"><a class="btn" id="map" target="_blank" rel="noopener">Open in Google Maps</a></p>
+ </section>
+
+ <section class="sheet rise" id="s-stay" aria-labelledby="sth">
+  <h2 class="script" id="sth">Where to stay</h2>
+  <p class="c stay-lede">Coming from out of town? We recommend</p>
+  <h3 class="stay-name">Wright Park Hotel</h3>
+  <p class="c stay-why">Baguio City's first philanthropic hotel. Every stay helps feed, shelter and uplift the sons and daughters of <b>Helping Hands Healing Hearts Ministries</b>, the ministry where Edwin and Marissa served.</p>
+  <a class="stay-poster" href="https://www.facebook.com/61572406410632/posts/122192077814746880/" target="_blank" rel="noopener"><img src="photos/wright-park.jpg?v=5" alt="Wright Park Hotel 'Room with Purpose, Hope with Purchase' poster: every stay and purchase supports Helping Hands and Healing Hearts Ministries" loading="lazy"></a>
+  <div class="stay-btns">
+   <a class="btn solid" href="https://www.wrightparkhotel.com" target="_blank" rel="noopener">Visit Wright Park Hotel</a>
+   <a class="btn" href="https://www.facebook.com/61572406410632/posts/122192077814746880/" target="_blank" rel="noopener">See their post</a>
+  </div>
+  <p class="c stay-more">Prefer somewhere else? <a href="https://www.google.com/maps/search/hotels+near+Amare+La+Cucina,+Outlook+Dr+S,+Baguio/@16.4105,120.6215,16z" target="_blank" rel="noopener">See other hotels near Amare on Google Maps ›</a></p>
  </section>
 
  <section class="sheet rise wide" id="s-story" aria-labelledby="sh">
