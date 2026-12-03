@@ -52,6 +52,7 @@ function checkToken_(token) {
 
 /** Guest page asks: who is this invite for? */
 function doGet(e) {
+  if (e.parameter && e.parameter.action === 'rsvp') return rsvp_(e); // replies sent as a GET (more reliable on iPhones)
   const code = String((e.parameter && e.parameter.code) || '').toLowerCase();
   const members = code ? findHousehold_(code) : [];
   const out = members.length

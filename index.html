@@ -638,27 +638,36 @@ form.addEventListener("submit", async e => {
     if (!d.name) { $("err").textContent = "Please enter your name."; form.name.focus(); return; }
     if (!d.attending) { $("err").textContent = "Please let us know if you can come."; return; }
   }
-  const btn = $("send"); btn.disabled = true; btn.textContent = "Sending…";
+  const btn = $("send"); btn.disabled = true; btn.textContent = "Sending… please wait";
   try {
     if (CONFIG.scriptUrl) {
       const body = new URLSearchParams({ code: d.code, name: d.name, attending: d.attending, seats: d.seats, phone: d.phone, message: d.message, members: d.members || "" });
-      let ok = false;
-      for (let attempt = 0; attempt < 2 && !ok; attempt++) {
-        try {
-          const res = await fetch(CONFIG.scriptUrl, { method: "POST", body });
-          const j = await res.json(); ok = !!(j && j.ok);
-        } catch (e) { if (attempt === 0) await new Promise(r => setTimeout(r, 1200)); }
-      }
-      if (!ok) {   // last resort for strict in-app browsers: fire-and-forget
-        const sent = navigator.sendBeacon && navigator.sendBeacon(CONFIG.scriptUrl, body);
-        if (!sent) throw new Error("not sent");
-      }
+      const qs = new URLSearchParams(body); qs.set("action", "rsvp"); qs.set("t", Date.now());
+      // 1) send as a GET (works on iPhones and in-app browsers), 2) fall back to POST
+      try { await fetch(CONFIG.scriptUrl + "?" + qs.toString()); } catch (e) {}
+      let ok = await confirmSaved(d);
+      if (!ok) { try { await fetch(CONFIG.scriptUrl, { method: "POST", body }); } catch (e) {} ok = await confirmSaved(d); }
+      if (!ok) throw new Error("not confirmed");
     } else d.preview = true;
     try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(_) {}
     showThanks(d);
-  } catch(err) { $("err").textContent = "We couldn't send your reply. Please check your connection and try again."; }
+  } catch(err) { $("err").textContent = "Sorry, your reply didn't go through. Please tap Send again. If it still doesn't work, please message the family your answer."; }
   btn.disabled = false; btn.textContent = "Send my reply";
 });
+/* read the sheet back to make sure the reply really landed */
+async function confirmSaved(d){
+  if (!d.members) return true;   // open link without a guest list entry: nothing to read back
+  const want = JSON.parse(d.members);
+  for (let i = 0; i < 3; i++) {
+    try {
+      const j = await (await fetch(CONFIG.scriptUrl + "?code=" + encodeURIComponent(code) + "&t=" + Date.now())).json();
+      const got = (j.members || []);
+      if (want.every(w => got.some(g => g.name.toLowerCase() === w.name.toLowerCase() && g.rsvp === (w.going ? "Yes" : "No")))) return true;
+    } catch (e) {}
+    await new Promise(r => setTimeout(r, 1200));
+  }
+  return false;
+}
 function restore(){
   if (guest && guest.members && !guest.members.some(m => m.rsvp === "Yes" || m.rsvp === "No")) return;   // sheet has no reply yet: show the form
   try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) showThanks(saved); } catch(_) {}
