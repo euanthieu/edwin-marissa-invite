@@ -482,7 +482,11 @@ function applyGuest(){
     : "These seats are reserved for the names above. As this is an intimate celebration, we kindly ask that only those named attend.";
   $("pass").hidden = false;
   $("greet").textContent = "Dear " + label + ","; $("greet").hidden = false;
-  $("reserved").textContent = "Your invitation is for " + seatTxt + ". Please reply for each person below."; $("reserved").hidden = false;
+  const replied = guest.members.filter(m => m.rsvp === "Yes" || m.rsvp === "No");
+  $("reserved").textContent = replied.length
+    ? "We've received your reply, thank you! It's shown below. You can change it anytime and send again."
+    : "Your invitation is for " + seatTxt + ". Please reply for each person below.";
+  $("reserved").hidden = false;
   $("openRsvp").hidden = true; $("people").hidden = false;
   const list = $("peopleList"); list.textContent = "";
   guest.members.forEach((m, i) => {
@@ -492,7 +496,7 @@ function applyGuest(){
     const pills = document.createElement("div"); pills.className = "pills";
     [["Yes","Attending"],["No","Can't make it"]].forEach(([v, t]) => {
       const l = document.createElement("label"); l.className = "pill";
-      const r = document.createElement("input"); r.type = "radio"; r.name = "m" + i; r.value = v;
+      const r = document.createElement("input"); r.type = "radio"; r.name = "m" + i; r.value = v; if (m.rsvp === v) r.checked = true;
       l.append(r, document.createTextNode(t)); pills.appendChild(l);
     });
     row.append(nm, pills); list.appendChild(row);
@@ -503,7 +507,7 @@ async function lookup(){
     try {
       const r = await fetch(CONFIG.scriptUrl + "?code=" + encodeURIComponent(code));
       const j = await r.json();
-      if (j && j.members && j.members.length) guest = { members: j.members.map(m => ({ name: String(m.name), kid: !!m.kid })) };
+      if (j && j.members && j.members.length) guest = { members: j.members.map(m => ({ name: String(m.name), kid: !!m.kid, rsvp: String(m.rsvp || "") })) };
     } catch(e) {}
   }
   applyGuest();
@@ -638,14 +642,27 @@ form.addEventListener("submit", async e => {
   try {
     if (CONFIG.scriptUrl) {
       const body = new URLSearchParams({ code: d.code, name: d.name, attending: d.attending, seats: d.seats, phone: d.phone, message: d.message, members: d.members || "" });
-      await fetch(CONFIG.scriptUrl, { method:"POST", mode:"no-cors", body });
+      let ok = false;
+      for (let attempt = 0; attempt < 2 && !ok; attempt++) {
+        try {
+          const res = await fetch(CONFIG.scriptUrl, { method: "POST", body });
+          const j = await res.json(); ok = !!(j && j.ok);
+        } catch (e) { if (attempt === 0) await new Promise(r => setTimeout(r, 1200)); }
+      }
+      if (!ok) {   // last resort for strict in-app browsers: fire-and-forget
+        const sent = navigator.sendBeacon && navigator.sendBeacon(CONFIG.scriptUrl, body);
+        if (!sent) throw new Error("not sent");
+      }
     } else d.preview = true;
     try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(_) {}
     showThanks(d);
   } catch(err) { $("err").textContent = "We couldn't send your reply. Please check your connection and try again."; }
   btn.disabled = false; btn.textContent = "Send my reply";
 });
-function restore(){ try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) showThanks(saved); } catch(_) {} }
+function restore(){
+  if (guest && guest.members && !guest.members.some(m => m.rsvp === "Yes" || m.rsvp === "No")) return;   // sheet has no reply yet: show the form
+  try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) showThanks(saved); } catch(_) {}
+}
 
 lookup();
 }
