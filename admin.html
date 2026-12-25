@@ -40,7 +40,18 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 header h1{margin:0;font-size:38px;line-height:1}
 header p{margin:0;color:var(--soft);font-size:15px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 12px}
-.stat{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,box-shadow .2s}
+.stat:hover{border-color:var(--gold)}
+.stat.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset;background:#fbf6ec}
+.stat:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.banner{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:19px;padding:4px 2px}
+.plist{padding:4px 14px}
+.prow{display:grid;grid-template-columns:12px minmax(0,1fr) auto;grid-template-areas:"d n b" "d i b";column-gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.prow:last-child{border:0}
+.pdot{grid-area:d;width:10px;height:10px;border-radius:50%;background:#d8d0c2}.pdot.y{background:var(--yes)}.pdot.n{background:var(--no)}
+.pname{grid-area:n;font-weight:700;font-size:18px}.pname small{font-weight:400;color:var(--soft);font-size:14px}
+.pinv{grid-area:i;font-size:14px;color:var(--soft)}
+.prow .btn{grid-area:b}
 .stat b{display:block;font-size:26px;line-height:1;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
 .stat span{font-size:14px;color:var(--soft)}
 .stat.y b{color:var(--yes)}.stat.n b{color:var(--no)}
@@ -231,18 +242,38 @@ function render(){
   const all = invites(), q = $("q").value.trim().toLowerCase();
   const guestsOn = all.reduce((s, i) => s + i.people.length, 0);
   const yes = data.guests.filter(g => g.code && g.rsvp === "Yes").length, no = data.guests.filter(g => g.code && g.rsvp === "No").length;
-  const stats = [["Invites", all.length], ["Sent", all.filter(i => i.sent).length], ["Seats", guestsOn], ["Coming", yes, "y"], ["Declined", no, "n"], ["Waiting", guestsOn - yes - no]];
-  $("stats").replaceChildren(...stats.map(([l, v, c]) => el("div", { className: "stat " + (c || "") }, el("b", { textContent: v }), el("span", { textContent: l }))));
+  const stats = [["Invites", all.length, "", "all"], ["Sent", all.filter(i => i.sent).length, "", "sent"], ["Seats", guestsOn, "", "seats"], ["Coming", yes, "y", "p-yes"], ["Declined", no, "n", "p-no"], ["Waiting", guestsOn - yes - no, "", "p-wait"]];
+  $("stats").replaceChildren(...stats.map(([l, v, c, k]) => { const b = el("button", { type: "button", className: "stat " + (c || "") + (filter === k ? " on" : ""), onclick: () => { filter = filter === k && k !== "all" ? "all" : k; render(); $("list").scrollIntoView({ behavior: "smooth", block: "start" }); } }, el("b", { textContent: v }), el("span", { textContent: l })); b.setAttribute("aria-pressed", filter === k); return b; }));
 
   const counts = { all: all.length, unsent: all.filter(i => !i.sent).length, waiting: all.filter(i => status(i).w).length, replied: all.filter(i => !status(i).w).length };
   $("filters").replaceChildren(...[["all", "All"], ["unsent", "Not sent"], ["waiting", "Waiting reply"], ["replied", "Replied"]].map(([k, t]) =>
     el("button", { className: "chip", textContent: t + " (" + counts[k] + ")", onclick: () => { filter = k; render(); } }, )).map((b, i) => { b.setAttribute("aria-pressed", ["all","unsent","waiting","replied"][i] === filter); return b; }));
 
-  let list = all.filter(i => filter === "all" || (filter === "unsent" && !i.sent) || (filter === "waiting" && status(i).w) || (filter === "replied" && !status(i).w));
+  if (filter.startsWith("p-") || filter === "seats") { renderPeople(all, q); finishRender(q); return; }
+  let list = all.filter(i => filter === "all" || filter === "seats" || (filter === "sent" && i.sent) || (filter === "unsent" && !i.sent) || (filter === "waiting" && status(i).w) || (filter === "replied" && !status(i).w));
   if (q) list = list.filter(i => i.people.some(p => p.name.toLowerCase().includes(q)));
   list.sort((a, b) => (a.sent ? 1 : 0) - (b.sent ? 1 : 0) || a.people[0].name.localeCompare(b.people[0].name));
-  $("list").replaceChildren(...(list.length ? list.map(card) : [el("p", { className: "empty", textContent: all.length ? "No invites match." : "No invites yet. Tap + New invite to make the first one." })]));
-
+  $("list").replaceChildren(...(filter === "sent" ? [banner("Invites sent (" + list.length + ")")] : []), ...(list.length ? list.map(card) : [el("p", { className: "empty", textContent: all.length ? "No invites match." : "No invites yet. Tap + New invite to make the first one." })]));
+  finishRender(q);
+}
+function banner(t){ return el("div", { className: "banner" }, el("span", { textContent: t }), el("button", { className: "btn sm ghost", textContent: "Show all", onclick: () => { filter = "all"; render(); } })); }
+/* people view: Coming / Declined / Waiting / all seats */
+function renderPeople(all, q){
+  const want = { "p-yes": "Yes", "p-no": "No" }[filter];
+  const title = { "p-yes": "Coming", "p-no": "Declined", "p-wait": "Waiting for reply", seats: "Everyone invited" }[filter];
+  let ppl = [];
+  all.forEach(inv => inv.people.forEach(p => ppl.push({ p, inv })));
+  ppl = ppl.filter(({ p }) => filter === "seats" || (filter === "p-wait" ? p.rsvp !== "Yes" && p.rsvp !== "No" : p.rsvp === want));
+  if (q) ppl = ppl.filter(({ p }) => p.name.toLowerCase().includes(q));
+  ppl.sort((a, b) => a.p.name.localeCompare(b.p.name));
+  const rows = ppl.map(({ p, inv }) => el("div", { className: "prow" },
+    el("span", { className: "pdot " + (p.rsvp === "Yes" ? "y" : p.rsvp === "No" ? "n" : "") }),
+    el("span", { className: "pname" }, p.name, p.kid ? el("small", { textContent: " · child" }) : null),
+    el("span", { className: "pinv", textContent: inv.people.length > 1 ? "with " + joinNames(inv.people.filter(x => x !== p).map(x => x.name)) : (p.group || "") }),
+    el("button", { className: "btn sm ghost", textContent: inv.sent ? "Resend" : "Send", onclick: () => openShare(inv) })));
+  $("list").replaceChildren(banner(title + " (" + ppl.length + ")"), el("div", { className: "card plist" }, ...(rows.length ? rows : [el("p", { className: "empty", textContent: "Nobody here yet." })])));
+}
+function finishRender(q){
   const un = data.guests.filter(g => !g.code && g.rsvp !== "Couple" && (!q || g.name.toLowerCase().includes(q)));
   $("uninvSum").textContent = "Not invited yet (" + un.length + ")";
   $("uninv").replaceChildren(...un.map(g => el("div", { className: "urow" },
